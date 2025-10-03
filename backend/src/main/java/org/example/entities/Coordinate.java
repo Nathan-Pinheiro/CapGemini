@@ -2,23 +2,19 @@ package org.example.entities;
 
 import jakarta.persistence.*;
 
-import java.util.List;
-
 @Entity
-@Table(name = "course")
-public class Course
+@Table(name = "exam_result")
+public class Coordinate
 {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
-    private Integer courseNumber;
+    private String latitude;
 
     @Column(nullable = false)
-    private String title;
+    private String longitude;
 
-    @ManyToMany
-    @JoinColumn(name = "student_id")
-    private List<Student> students;
+
 }

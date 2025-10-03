@@ -24,11 +24,11 @@ public class Student
 
     @ManyToMany
     @JoinColumn(name = "course_id")
-    private List<Course> courses;
+    private List<User> courses;
 
     @OneToMany
     @JoinColumn(name = "exam_result_id")
-    private List<ExamResult> examResults;
+    private List<Coordinate> examResults;
 
     public Long getId()
     {
@@ -50,12 +50,12 @@ public class Student
         return scholarship;
     }
 
-    public List<Course> getCourses()
+    public List<User> getCourses()
     {
         return courses;
     }
 
-    public List<ExamResult> getExamResults()
+    public List<Coordinate> getExamResults()
     {
         return examResults;
     }
