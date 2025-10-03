@@ -2,7 +2,7 @@ package org.example.controllers;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import org.example.entities.Student;
+import org.example.entities.Reservation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,7 +18,7 @@ public class HelloController
     @GetMapping("/add/{name}")
     public void add(@PathVariable String name)
     {
-        Student st = new Student();
+        Reservation st = new Reservation();
         st.setName(name);
         st.setRegistrationNumber(1);
         entityManager.persist(st);

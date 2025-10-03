@@ -2,9 +2,7 @@ package org.example.entities;
 
 import jakarta.persistence.*;
 
-import javax.xml.crypto.Data;
 import java.util.Date;
-import java.util.List;
 
 @Entity
 @Table(name = "exam_result")
@@ -25,5 +23,5 @@ public class ExamResult
 
     @ManyToOne
     @JoinColumn(name = "student_id")
-    private Student student;
+    private Reservation student;
 }

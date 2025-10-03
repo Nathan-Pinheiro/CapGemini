@@ -1,0 +1,24 @@
+package org.example.entities;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "reservation")
+public class Reservation {
+
+    @EmbeddedId
+    private ReservationId id;
+
+    @ManyToOne
+    @MapsId("userId")
+    @JoinColumn(name = "utilisateur_id", nullable = false)
+    private User user;
+
+    @ManyToOne
+    @MapsId("boxId")
+    @JoinColumn(name = "boite_id", nullable = false)
+    private Box box;
+
+    @Column(name = "reservation", nullable = false)
+    private Integer quantityReserved;
+}

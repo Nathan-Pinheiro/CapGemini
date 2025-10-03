@@ -20,5 +20,5 @@ public class Course
 
     @ManyToMany
     @JoinColumn(name = "student_id")
-    private List<Student> students;
+    private List<Reservation> students;
 }
