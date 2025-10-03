@@ -16,5 +16,4 @@ public class Coordinate
     @Column(nullable = false)
     private String longitude;
 
-
 }
