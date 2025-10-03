@@ -3,7 +3,7 @@ package org.example.entities;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "course")
+@Table(name = "utilisateur")
 public class User
 {
     @Id

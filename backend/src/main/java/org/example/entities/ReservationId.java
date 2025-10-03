@@ -7,15 +7,18 @@ import java.util.Objects;
 @Embeddable
 public class ReservationId implements Serializable
 {
-    private Integer utilisateurId;
-    private Integer boiteId;
+    @Column(name = "utilisateur_id")
+    private Long userId;
+
+    @Column(name = "boite_id")
+    private Long boxId;
 
     public ReservationId() {}
 
-    public ReservationId(Integer utilisateurId, Integer boiteId)
+    public ReservationId(Long userId, Long boxId)
     {
-        this.utilisateurId = utilisateurId;
-        this.boiteId = boiteId;
+        this.userId = userId;
+        this.boxId = boxId;
     }
 
     @Override
@@ -23,13 +26,13 @@ public class ReservationId implements Serializable
     {
         if (this == o) return true;
         if (!(o instanceof ReservationId that)) return false;
-        return Objects.equals(utilisateurId, that.utilisateurId) &&
-                Objects.equals(boiteId, that.boiteId);
+        return Objects.equals(userId, that.userId) &&
+                Objects.equals(boxId, that.boxId);
     }
 
     @Override
     public int hashCode()
     {
-        return Objects.hash(utilisateurId, boiteId);
+        return Objects.hash(userId, boxId);
     }
 }

@@ -8,7 +8,7 @@ public class Box {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @Column(name = "nom", nullable = false, length = 100)
     private String name;
@@ -21,5 +21,5 @@ public class Box {
 
     @ManyToOne
     @JoinColumn(name = "coordonnees_id", nullable = false)
-    private Coordinates coordinates;
+    private Coordinate coordinate;
 }

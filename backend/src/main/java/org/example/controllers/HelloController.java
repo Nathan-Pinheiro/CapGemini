@@ -18,9 +18,6 @@ public class HelloController
     @GetMapping("/add/{name}")
     public void add(@PathVariable String name)
     {
-        Reservation st = new Reservation();
-        st.setName(name);
-        st.setRegistrationNumber(1);
-        entityManager.persist(st);
+        // TODO
     }
 }
