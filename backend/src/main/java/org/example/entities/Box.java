@@ -1,25 +1,19 @@
 package org.example.entities;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+@AllArgsConstructor
 @Getter
 @Entity
 @Table(name = "boite")
 public class Box
 {
-    public Box(String name, Integer quantity, String description, Coordinate coordinate)
-    {
-        this.name = name;
-        this.quantity = quantity;
-        this.description = description;
-        this.coordinate = coordinate;
-    }
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Setter
     @Column(name = "nom", nullable = false, length = 100)

@@ -1,25 +1,22 @@
 package org.example.entities;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.io.Serializable;
 import java.util.Objects;
 
+@Getter
+@Setter
 @Embeddable
 public class ReservationId implements Serializable
 {
     @Column(name = "utilisateur_id")
-    private Long userId;
+    private Integer userId;
 
     @Column(name = "boite_id")
-    private Long boxId;
-
-    public ReservationId() {}
-
-    public ReservationId(Long userId, Long boxId)
-    {
-        this.userId = userId;
-        this.boxId = boxId;
-    }
+    private Integer boxId;
 
     @Override
     public boolean equals(Object o)
