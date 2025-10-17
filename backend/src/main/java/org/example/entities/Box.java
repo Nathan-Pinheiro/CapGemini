@@ -4,33 +4,38 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+@Getter
 @Entity
 @Table(name = "boite")
-public class Box {
+public class Box
+{
+    public Box(String name, Integer quantity, String description, Coordinate coordinate)
+    {
+        this.name = name;
+        this.quantity = quantity;
+        this.description = description;
+        this.coordinate = coordinate;
+    }
 
-    @Getter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Getter
     @Setter
     @Column(name = "nom", nullable = false, length = 100)
     private String name;
 
-    @Getter
     @Setter
     @Column(name = "quantite", nullable = false)
     private Integer quantity;
 
-    @Getter
     @Setter
     @Column(name = "description", length = 200)
     private String description;
 
-    @Getter
     @Setter
     @ManyToOne
     @JoinColumn(name = "coordonnees_id", nullable = false)
     private Coordinate coordinate;
+
 }

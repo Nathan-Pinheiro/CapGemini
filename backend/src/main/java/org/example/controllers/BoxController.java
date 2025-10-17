@@ -58,7 +58,6 @@ public class BoxController
         }
     }
 
-
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> remove(@PathVariable Long id)
     {
@@ -70,11 +69,6 @@ public class BoxController
         catch (UnexistingObjectException e)
         {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-        }
-        catch (Exception e)
-        {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("Error while deleting box: " + e.getMessage());
         }
     }
 

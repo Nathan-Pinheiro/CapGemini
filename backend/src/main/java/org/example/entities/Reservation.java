@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "reservation")
-public class Reservation {
-
+public class Reservation
+{
     @EmbeddedId
     private ReservationId id;
 

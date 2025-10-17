@@ -1,43 +1,29 @@
 package org.example.entities;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 
 @Entity
 @Table(name = "coordonnees")
-public class Coordinate
+public final class Coordinate
 {
+    protected Coordinate() { }
+
+    public Coordinate(String latitude, String longitude)
+    {
+        this.latitude = latitude;
+        this.longitude = longitude;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Getter
     @Column(nullable = false)
     private String latitude;
 
+    @Getter
     @Column(nullable = false)
     private String longitude;
-
-    public Long getId()
-    {
-        return id;
-    }
-
-    public String getLatitude()
-    {
-        return latitude;
-    }
-
-    public String getLongitude()
-    {
-        return longitude;
-    }
-
-    public void setLatitude(String latitude)
-    {
-        this.latitude = latitude;
-    }
-
-    public void setLongitude(String longitude)
-    {
-        this.longitude = longitude;
-    }
 }
