@@ -27,7 +27,7 @@ public class BoxService
         log.info("Box '{}' (id: {}) was added successfully", box.getName(), box.getId());
     }
 
-    public void deleteStudent(Long id) throws UnexistingObjectException
+    public void deleteStudent(Integer id) throws UnexistingObjectException
     {
         Box box = boxRepository
             .findById(id)
@@ -40,7 +40,7 @@ public class BoxService
     }
 
     @Transactional
-    public void modify(Long id, Box newBox, Coordinate coordinate) throws UnexistingObjectException
+    public void modifyStudent(Integer id, Box newBox) throws UnexistingObjectException
     {
         Box box = boxRepository
             .findById(id)
@@ -48,10 +48,10 @@ public class BoxService
                 () -> new UnexistingObjectException("No box with id: '" + id + "' was found")
             );
 
-        box.setName(box.getName());
-        box.setQuantity(box.getQuantity());
-        box.setDescription(box.getDescription());
-        box.setCoordinate(coordinate);
+        box.setName(newBox.getName());
+        box.setQuantity(newBox.getQuantity());
+        box.setDescription(newBox.getDescription());
+        box.setCoordinate(newBox.getCoordinate());
 
         boxRepository.save(box);
 

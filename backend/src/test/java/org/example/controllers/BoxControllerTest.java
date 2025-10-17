@@ -15,8 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -51,10 +50,11 @@ class BoxControllerTest
     void setUp()
     {
         box = new Box(
+            0,
             "Test Box",
             3,
             "Some description",
-            new Coordinate("10.5", "7.2")
+            new Coordinate(0, "10.5", "7.2")
         );
     }
 
@@ -89,7 +89,7 @@ class BoxControllerTest
     @Test
     void testDeleteBoxSuccess() throws Exception
     {
-        Mockito.doNothing().when(boxService).deleteStudent(1L);
+        Mockito.doNothing().when(boxService).deleteStudent(1);
 
         mockMvc.perform(
             delete("/box/delete/1")
@@ -101,7 +101,7 @@ class BoxControllerTest
     @Test
     void testDeleteBoxNotFound() throws Exception
     {
-        Mockito.doThrow(new UnexistingObjectException("Box not found")).when(boxService).deleteStudent(anyLong());
+        Mockito.doThrow(new UnexistingObjectException("Box not found")).when(boxService).deleteStudent(anyInt());
 
         mockMvc.perform(
             delete("/box/delete/99")
