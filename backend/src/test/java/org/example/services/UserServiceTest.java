@@ -36,7 +36,7 @@ class UserServiceTest
     {
         when(userRepository.save(any(User.class))).thenReturn(user);
 
-          userRepository.addUser(User user);
+          userRepository.save(user);
 
         verify(userRepository, times(1)).save(user);
     }
