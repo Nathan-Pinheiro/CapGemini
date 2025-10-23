@@ -61,7 +61,7 @@ class BoxControllerTest
     @Test
     void testAddBoxSuccess() throws Exception
     {
-        Mockito.doNothing().when(boxService).addStudent(any(Box.class));
+        Mockito.doNothing().when(boxService).addBox(any(Box.class));
 
         mockMvc.perform(
             post("/box/add")
@@ -75,7 +75,7 @@ class BoxControllerTest
     @Test
     void testAddBoxFailure() throws Exception
     {
-        Mockito.doThrow(new RuntimeException("DB error")).when(boxService).addStudent(any(Box.class));
+        Mockito.doThrow(new RuntimeException("DB error")).when(boxService).addBox(any(Box.class));
 
         mockMvc.perform(
             post("/box/add")
@@ -89,7 +89,7 @@ class BoxControllerTest
     @Test
     void testDeleteBoxSuccess() throws Exception
     {
-        Mockito.doNothing().when(boxService).deleteStudent(1);
+        Mockito.doNothing().when(boxService).deleteBox(1);
 
         mockMvc.perform(
             delete("/box/delete/1")
@@ -101,7 +101,7 @@ class BoxControllerTest
     @Test
     void testDeleteBoxNotFound() throws Exception
     {
-        Mockito.doThrow(new UnexistingObjectException("Box not found")).when(boxService).deleteStudent(anyInt());
+        Mockito.doThrow(new UnexistingObjectException("Box not found")).when(boxService).deleteBox(anyInt());
 
         mockMvc.perform(
             delete("/box/delete/99")

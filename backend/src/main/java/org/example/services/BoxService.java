@@ -1,7 +1,6 @@
 package org.example.services;
 
 import org.example.entities.Box;
-import org.example.entities.Coordinate;
 import org.example.exceptions.UnexistingObjectException;
 import org.example.repositories.BoxRepository;
 import org.slf4j.Logger;
@@ -21,13 +20,13 @@ public class BoxService
     @Autowired
     private BoxRepository boxRepository;
 
-    public void addStudent(Box box)
+    public void addBox(Box box)
     {
         boxRepository.save(box);
         log.info("Box '{}' (id: {}) was added successfully", box.getName(), box.getId());
     }
 
-    public void deleteStudent(Integer id) throws UnexistingObjectException
+    public void deleteBox(Integer id) throws UnexistingObjectException
     {
         Box box = boxRepository
             .findById(id)
@@ -40,7 +39,7 @@ public class BoxService
     }
 
     @Transactional
-    public void modifyStudent(Integer id, Box newBox) throws UnexistingObjectException
+    public void modifyBox(Integer id, Box newBox) throws UnexistingObjectException
     {
         Box box = boxRepository
             .findById(id)

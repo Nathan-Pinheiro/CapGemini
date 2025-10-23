@@ -36,7 +36,7 @@ class BoxServiceTest
     {
         when(boxRepository.save(any(Box.class))).thenReturn(box);
 
-        boxService.addStudent(box);
+        boxService.addBox(box);
 
         verify(boxRepository, times(1)).save(box);
     }
@@ -46,7 +46,7 @@ class BoxServiceTest
     {
         when(boxRepository.findById(1)).thenReturn(Optional.of(box));
 
-        boxService.deleteStudent(1);
+        boxService.deleteBox(1);
 
         verify(boxRepository, times(1)).findById(1);
         verify(boxRepository, times(1)).deleteById(1);
@@ -57,7 +57,7 @@ class BoxServiceTest
     {
         when(boxRepository.findById(99)).thenReturn(Optional.empty());
 
-        assertThrows(UnexistingObjectException.class, () -> boxService.deleteStudent(99));
+        assertThrows(UnexistingObjectException.class, () -> boxService.deleteBox(99));
 
         verify(boxRepository, times(1)).findById(99);
         verify(boxRepository, never()).deleteById(anyInt());
@@ -71,7 +71,7 @@ class BoxServiceTest
 
         when(boxRepository.findById(1)).thenReturn(Optional.of(box));
 
-        boxService.modifyStudent(1, box);
+        boxService.modifyBox(1, box);
 
         verify(boxRepository, times(1)).findById(1);
         verify(boxRepository, times(1)).save(box);
@@ -86,7 +86,7 @@ class BoxServiceTest
         when(boxRepository.findById(42)).thenReturn(Optional.empty());
 
         assertThrows(UnexistingObjectException.class, () ->
-                boxService.modifyStudent(42, box)
+                boxService.modifyBox(42, box)
         );
 
         verify(boxRepository, never()).save(any());

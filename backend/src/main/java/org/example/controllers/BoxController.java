@@ -1,7 +1,5 @@
 package org.example.controllers;
 
-import lombok.Getter;
-import lombok.Setter;
 import org.example.entities.Box;
 import org.example.exceptions.UnexistingObjectException;
 import org.example.services.BoxService;
@@ -49,7 +47,7 @@ public class BoxController
     {
         try
         {
-            boxService.addStudent(box);
+            boxService.addBox(box);
             return ResponseEntity.status(HttpStatus.CREATED)
                 .body("Box '" + box.getName() + "' was added successfully.");
         }
@@ -60,16 +58,8 @@ public class BoxController
         }
     }
 
-    @Getter
-    @Setter
-    public static class BoxUpdateRequest
-    {
-        private Integer id;
-        private Box box;
-    }
-
     /**
-     * Adds a new {@link Box} to the database.
+     * Modify a {@link Box} in the database.
      *
      * <p>Example JSON request body:</p>
      * <pre>
@@ -87,19 +77,16 @@ public class BoxController
      * }
      * </pre>
      *
-     * @param boxUpdateRequest the {@link BoxUpdateRequest} object to create, provided as a JSON body
+     * @param box the {@link Box} object to create, provided as a JSON body
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PutMapping("/modify")
-    public ResponseEntity<?> modify(@RequestBody BoxUpdateRequest boxUpdateRequest)
+    @PutMapping("/modify/{id}")
+    public ResponseEntity<?> modify(@PathVariable Integer id, @RequestBody Box box)
     {
-        Box box = boxUpdateRequest.getBox();
-        Integer id = boxUpdateRequest.getId();
-
         try
         {
-            boxService.modifyStudent(boxUpdateRequest.getId(), boxUpdateRequest.getBox());
+            boxService.modifyBox(id, box);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body("Box '" + box.getName() + "' was added successfully.");
         }
@@ -110,12 +97,19 @@ public class BoxController
         }
     }
 
+    /**
+     * Delete a {@link Box} in the database.
+     *
+     * @param id The id of the {@link Box} object to delete
+     * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
+     *         if successful, or {@code 500 (Internal Server Error)} otherwise
+     */
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> remove(@PathVariable Integer id)
     {
         try
         {
-            boxService.deleteStudent(id);
+            boxService.deleteBox(id);
             return ResponseEntity.ok("Box with id " + id + " was deleted successfully.");
         }
         catch (UnexistingObjectException e)
@@ -124,6 +118,13 @@ public class BoxController
         }
     }
 
+
+    /**
+     * List all existing {@link Box} entities in the database.
+     *
+     * @return a {@link ResponseEntity} containing the list of all {@link Box} objects
+     *         and the HTTP status {@code 200 (OK)} if successful.
+     */
     @GetMapping("/all")
     public ResponseEntity<List<Box>> getAll()
     {
