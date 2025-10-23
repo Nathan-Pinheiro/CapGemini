@@ -1,0 +1,83 @@
+package org.example.controllers;
+
+import org.example.entities.Reservation;
+import org.example.exceptions.UnexistingObjectException;
+import org.example.services.ReservationService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/reservation")
+@Transactional
+public class ReservationController
+{
+    private final ReservationService reservationService;
+
+    public ReservationController(ReservationService boxService)
+    {
+        this.reservationService = boxService;
+    }
+
+    /**
+     * Adds a new {@link Reservation} to the database.
+     *
+     * <p>Example JSON request body:</p>
+     * <pre>
+     * {
+     *   "reservation": "10",
+     *   "userId": "1",
+     *   "boxId": "1",
+     * }
+     * </pre>
+     *
+     * @param box the {@link Reservation} object to create, provided as a JSON body
+     * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
+     *         if successful, or {@code 500 (Internal Server Error)} otherwise
+     */
+    @PostMapping("/add")
+    public ResponseEntity<?> add(@RequestBody Reservation box)
+    {
+        try
+        {
+            reservationService.addStudent(box);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body("Box '" + box.getId() + "' was added successfully.");
+        }
+        catch (Exception e)
+        {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error while adding box: " + e.getMessage());
+        }
+    }
+
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> remove(@PathVariable Long id)
+    {
+        try
+        {
+            reservationService.deleteStudent(id);
+            return ResponseEntity.ok("Box with id " + id + " was deleted successfully.");
+        }
+        catch (UnexistingObjectException e)
+        {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
+        catch (Exception e)
+        {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error while deleting reservation: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<Reservation>> getAll()
+    {
+        List<Reservation> boxes = reservationService.listAll();
+        return ResponseEntity.ok(boxes);
+    }
+}
