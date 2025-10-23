@@ -28,7 +28,7 @@ class UserServiceTest
     void setUp()
     {
         MockitoAnnotations.openMocks(this);
-        user = new User(1L, "Sarra", "Boukraa", "sarra.boukraa@gmail.com", "yeehaw", "chikakoule");
+        user = new User(1, "Sarra", "Boukraa", "sarra.boukraa@gmail.com", "yeehaw", "chikakoule");
     }
 
     @Test
