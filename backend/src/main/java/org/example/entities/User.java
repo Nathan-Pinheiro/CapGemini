@@ -2,12 +2,16 @@ package org.example.entities;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
 @Table(name = "utilisateur")
+@Getter
+@Setter
 public class User
 {
     @Id
@@ -28,4 +32,5 @@ public class User
 
     @Column(nullable = false)
     private String username;
+
 }
