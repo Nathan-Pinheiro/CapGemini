@@ -1,6 +1,9 @@
 package org.example.controllers;
 
+import org.example.entities.Box;
 import org.example.entities.Reservation;
+import org.example.entities.ReservationId;
+import org.example.entities.User;
 import org.example.exceptions.UnexistingObjectException;
 import org.example.services.ReservationService;
 import org.springframework.http.HttpStatus;
@@ -55,13 +58,13 @@ public class ReservationController
     }
 
 
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> remove(@PathVariable Long id)
+    @DeleteMapping("/delete/{idUser}/{idBox}")
+    public ResponseEntity<?> remove(@PathVariable Integer  idUser, @PathVariable Integer  idBox)
     {
         try
         {
-            reservationService.deleteStudent(id);
-            return ResponseEntity.ok("Box with id " + id + " was deleted successfully.");
+            reservationService.deleteStudent(idUser, idBox);
+            return ResponseEntity.ok("User with id " + idUser + " was deleted successfully.");
         }
         catch (UnexistingObjectException e)
         {
@@ -79,5 +82,21 @@ public class ReservationController
     {
         List<Reservation> boxes = reservationService.listAll();
         return ResponseEntity.ok(boxes);
+    }
+
+    @PutMapping("/modify/{id}")
+    public ResponseEntity<?> modifyReservation(@PathVariable ReservationId id, @RequestBody Reservation newReservation)
+    {
+        try
+        {
+            reservationService.modifyReservation(id, newReservation);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body("Reservation '" + newReservation.getId() + "' was added successfully.");
+        }
+        catch (Exception e)
+        {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error while adding reservation: " + e.getMessage());
+        }
     }
 }

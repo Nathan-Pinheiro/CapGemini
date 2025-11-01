@@ -1,6 +1,7 @@
 package org.example.services;
 
 import org.example.entities.Reservation;
+import org.example.entities.ReservationId;
 import org.example.entities.User;
 import org.example.entities.Box;
 import org.example.exceptions.UnexistingObjectException;
@@ -17,7 +18,7 @@ import java.util.List;
 @Transactional
 public class ReservationService
 {
-    private static final Logger log = LoggerFactory.getLogger(BoxService.class);
+    private static final Logger log = LoggerFactory.getLogger(ReservationService.class);
 
     @Autowired
     private ReservationRepository reservationRepository;
@@ -28,8 +29,9 @@ public class ReservationService
         log.info("Reservation (id: {}) was added successfully", reservation.getId());
     }
 
-    public void deleteStudent(Long id) throws UnexistingObjectException
+    public void deleteStudent(Integer userId, Integer boxId) throws UnexistingObjectException
     {
+        ReservationId id = new ReservationId(userId, boxId);
         Reservation reservation = reservationRepository
                 .findById(id)
                 .orElseThrow(
@@ -41,7 +43,7 @@ public class ReservationService
     }
 
     @Transactional
-    public void modify(Long id, Reservation newReservation, User user, Box box) throws UnexistingObjectException
+    public void modifyReservation(ReservationId id, Reservation newReservation) throws UnexistingObjectException
     {
         Reservation reservation = reservationRepository
                 .findById(id)
@@ -51,8 +53,8 @@ public class ReservationService
 
         reservation.setQuantityReserved(newReservation.getQuantityReserved());
         reservation.setUser(newReservation.getUser());
-        reservation.setUser(user);
-        reservation.setBox(box);
+        reservation.setUser(newReservation.getUser());
+        reservation.setBox(newReservation.getBox());
 
         reservationRepository.save(reservation);
 
