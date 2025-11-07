@@ -64,7 +64,7 @@ class BoxControllerTest
         Mockito.doNothing().when(boxService).addBox(any(Box.class));
 
         mockMvc.perform(
-            post("/box/add")
+            post("/box")
             .contentType(MediaType.APPLICATION_JSON)
             .content(BOX_JSON)
         )
@@ -78,7 +78,7 @@ class BoxControllerTest
         Mockito.doThrow(new RuntimeException("DB error")).when(boxService).addBox(any(Box.class));
 
         mockMvc.perform(
-            post("/box/add")
+            post("/box")
             .contentType(MediaType.APPLICATION_JSON)
             .content(WRONG_JSON_BOX)
         )
@@ -92,7 +92,7 @@ class BoxControllerTest
         Mockito.doNothing().when(boxService).deleteBox(1);
 
         mockMvc.perform(
-            delete("/box/delete/1")
+            delete("/box/1")
         )
         .andExpect(status().isOk())
         .andExpect(content().string(org.hamcrest.Matchers.containsString("Box with id 1 was deleted successfully.")));
@@ -104,7 +104,7 @@ class BoxControllerTest
         Mockito.doThrow(new UnexistingObjectException("Box not found")).when(boxService).deleteBox(anyInt());
 
         mockMvc.perform(
-            delete("/box/delete/99")
+            delete("/box/99")
         )
         .andExpect(status().isNotFound())
         .andExpect(content().string(org.hamcrest.Matchers.containsString("Box not found")));

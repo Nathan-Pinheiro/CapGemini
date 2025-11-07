@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/box")
@@ -42,7 +43,7 @@ public class BoxController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PostMapping("/add")
+    @PostMapping("")
     public ResponseEntity<?> add(@RequestBody Box box)
     {
         try
@@ -81,7 +82,7 @@ public class BoxController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PutMapping("/modify/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<?> modify(@PathVariable Integer id, @RequestBody Box box)
     {
         try
@@ -104,7 +105,7 @@ public class BoxController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<?> remove(@PathVariable Integer id)
     {
         try
@@ -118,6 +119,19 @@ public class BoxController
         }
     }
 
+    /**
+     * List all existing {@link Box} entities in the database.
+     *
+     * @return a {@link ResponseEntity} containing the list of all {@link Box} objects
+     *         and the HTTP status {@code 200 (OK)} if successful.
+     */
+    @GetMapping("/{id}")
+    public ResponseEntity<?> get(@PathVariable Integer id)
+    {
+        Optional<Box> box = boxService.search(id);
+        if(box.isPresent()) return ResponseEntity.ok(box.get());
+        else return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Box was not found");
+    }
 
     /**
      * List all existing {@link Box} entities in the database.
