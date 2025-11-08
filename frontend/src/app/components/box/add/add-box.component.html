@@ -1,0 +1,90 @@
+<div class="add-box-container">
+  <div class="form-container">
+    <form (ngSubmit)="onSubmit()" #boxForm="ngForm" class="add-box-form">
+      <div *ngIf="error" class="error">
+        {{ error }}
+      </div>
+
+      <div class="form-group">
+        <label for="name">Box Name *</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          [(ngModel)]="box.name"
+          required
+          class="form-control"
+          placeholder="Enter box name"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantity *</label>
+        <input
+          type="number"
+          id="quantity"
+          name="quantity"
+          [(ngModel)]="box.quantity"
+          required
+          min="0"
+          class="form-control"
+          placeholder="Enter quantity"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="box.description"
+          required
+          class="form-control"
+          rows="4"
+          placeholder="Enter box description"
+        ></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="latitude">Latitude *</label>
+          <input
+            type="number"
+            id="latitude"
+            name="latitude"
+            [(ngModel)]="box.coordinate.latitude"
+            required
+            step="0.1"
+            class="form-control"
+            placeholder="Enter latitude"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="longitude">Longitude *</label>
+          <input
+            type="number"
+            id="longitude"
+            name="longitude"
+            [(ngModel)]="box.coordinate.longitude"
+            required
+            step="0.1"
+            class="form-control"
+            placeholder="Enter longitude"
+          >
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" (click)="goBack()" class="cancel-btn">Cancel</button>
+        <button 
+          type="submit" 
+          [disabled]="!boxForm.form.valid || loading"
+          class="submit-btn"
+        >
+          {{ loading ? 'Adding...' : 'Add Box' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
