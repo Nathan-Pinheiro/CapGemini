@@ -2,8 +2,6 @@ package org.example.services;
 
 import org.example.entities.Reservation;
 import org.example.entities.ReservationId;
-import org.example.entities.User;
-import org.example.entities.Box;
 import org.example.exceptions.UnexistingObjectException;
 import org.example.repositories.ReservationRepository;
 import org.slf4j.Logger;
@@ -11,7 +9,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 

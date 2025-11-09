@@ -1,9 +1,7 @@
 package org.example.controllers;
 
-import org.example.entities.Box;
+
 import org.example.entities.Reservation;
-import org.example.entities.ReservationId;
-import org.example.entities.User;
 import org.example.exceptions.UnexistingObjectException;
 import org.example.services.ReservationService;
 import org.springframework.http.HttpStatus;
