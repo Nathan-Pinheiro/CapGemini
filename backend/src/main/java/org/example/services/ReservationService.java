@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -29,9 +30,9 @@ public class ReservationService
         log.info("Reservation (id: {}) was added successfully", reservation.getId());
     }
 
-    public void deleteStudent(Integer userId, Integer boxId) throws UnexistingObjectException
+    public void deleteStudent(Integer idUser, Integer idBox) throws UnexistingObjectException
     {
-        ReservationId id = new ReservationId(userId, boxId);
+        ReservationId id = new ReservationId(idUser, idBox);
         Reservation reservation = reservationRepository
                 .findById(id)
                 .orElseThrow(
@@ -43,12 +44,13 @@ public class ReservationService
     }
 
     @Transactional
-    public void modifyReservation(ReservationId id, Reservation newReservation) throws UnexistingObjectException
+    public void modifyReservation(Integer  idUser, Integer  idBox, Reservation newReservation) throws UnexistingObjectException
     {
+        ReservationId id = new ReservationId(idUser, idBox);
         Reservation reservation = reservationRepository
                 .findById(id)
                 .orElseThrow(
-                        () -> new UnexistingObjectException("No reservation with id: '" + id + "' was found")
+                        () -> new UnexistingObjectException("No reservation with id: '" + idUser + "' was found")
                 );
 
         reservation.setQuantityReserved(newReservation.getQuantityReserved());

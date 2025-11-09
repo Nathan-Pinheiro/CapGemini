@@ -41,7 +41,7 @@ public class ReservationController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PostMapping("/add")
+    @PostMapping("")
     public ResponseEntity<?> add(@RequestBody Reservation box)
     {
         try
@@ -58,7 +58,7 @@ public class ReservationController
     }
 
 
-    @DeleteMapping("/delete/{idUser}/{idBox}")
+    @DeleteMapping("/{idUser}/{idBox}")
     public ResponseEntity<?> remove(@PathVariable Integer  idUser, @PathVariable Integer  idBox)
     {
         try
@@ -84,12 +84,12 @@ public class ReservationController
         return ResponseEntity.ok(boxes);
     }
 
-    @PutMapping("/modify/{id}")
-    public ResponseEntity<?> modifyReservation(@PathVariable ReservationId id, @RequestBody Reservation newReservation)
+    @PutMapping("/{idUser}/{idBox}")
+    public ResponseEntity<?> modifyReservation(@PathVariable Integer  idUser, @PathVariable Integer  idBox, @RequestBody Reservation newReservation)
     {
         try
         {
-            reservationService.modifyReservation(id, newReservation);
+            reservationService.modifyReservation(idUser, idBox, newReservation);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body("Reservation '" + newReservation.getId() + "' was added successfully.");
         }
