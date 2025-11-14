@@ -8,7 +8,6 @@ import { Box } from '../models/box.model';
 })
 export class BoxService {
   private readonly baseUrl = 'http://localhost:8081/box';
-  private readonly bookBaseUrl = 'http://localhost:8081/books';
 
   constructor(private http: HttpClient) {}
 
@@ -17,7 +16,7 @@ export class BoxService {
    * @returns Observable<Box[]>
    */
   getAllBoxes(): Observable<Box[]> {
-    return this.http.get<Box[]>(`${this.baseUrl}/all`);
+    return this.http.get<Box[]>(`${this.baseUrl}`);
   }
 
   /**
