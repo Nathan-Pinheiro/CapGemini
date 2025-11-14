@@ -5,7 +5,9 @@ import org.example.entities.ReservationId;
 import org.example.entities.User;
 import org.example.entities.Box;
 import org.example.exceptions.UnexistingObjectException;
+import org.example.repositories.BoxRepository;
 import org.example.repositories.ReservationRepository;
+import org.example.repositories.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,9 +15,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
-@Transactional
 public class ReservationService
 {
     private static final Logger log = LoggerFactory.getLogger(ReservationService.class);
@@ -23,13 +25,32 @@ public class ReservationService
     @Autowired
     private ReservationRepository reservationRepository;
 
-    public void addStudent(Reservation reservation)
-    {
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private BoxRepository boxRepository;
+
+    public void addReservation(Reservation reservation) throws UnexistingObjectException {
+        ReservationId id = reservation.getId();
+        if (id == null) {
+            throw new IllegalArgumentException("Reservation must contain an ID with userId and boxId");
+        }
+        User user = userRepository.findById(id.getUserId())
+                .orElseThrow(() -> new UnexistingObjectException("User not found: " + id.getUserId()));
+        Box box = boxRepository.findById(id.getBoxId())
+                .orElseThrow(() -> new UnexistingObjectException("Box not found: " + id.getBoxId()));
+
+        reservation.setUser(user);
+        reservation.setBox(box);
+
         reservationRepository.save(reservation);
+
         log.info("Reservation (id: {}) was added successfully", reservation.getId());
     }
 
-    public void deleteStudent(Integer userId, Integer boxId) throws UnexistingObjectException
+
+    public void deleteReservation(Integer userId, Integer boxId) throws UnexistingObjectException
     {
         ReservationId id = new ReservationId(userId, boxId);
         Reservation reservation = reservationRepository
@@ -64,5 +85,14 @@ public class ReservationService
     public List<Reservation> listAll()
     {
         return reservationRepository.findAll();
+    }
+
+    public Reservation getReservation(Integer userId, Integer boxId) throws UnexistingObjectException {
+        ReservationId id = new ReservationId(userId, boxId);
+        Optional<Reservation> reservation = reservationRepository.findById(id);
+        if (reservation.isEmpty()) {
+            throw new UnexistingObjectException("The reservation doesn't exist");
+        }
+        return reservation.get();
     }
 }

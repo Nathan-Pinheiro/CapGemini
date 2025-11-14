@@ -15,7 +15,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/reservation")
-@Transactional
 public class ReservationController
 {
     private final ReservationService reservationService;
@@ -37,33 +36,35 @@ public class ReservationController
      * }
      * </pre>
      *
-     * @param box the {@link Reservation} object to create, provided as a JSON body
+     * @param reservation the {@link Reservation} object to create, provided as a JSON body
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PostMapping("/add")
-    public ResponseEntity<?> add(@RequestBody Reservation box)
+    @PostMapping
+    public ResponseEntity<?> add(@RequestBody Reservation reservation)
     {
         try
         {
-            reservationService.addStudent(box);
+            reservationService.addReservation(reservation);
             return ResponseEntity.status(HttpStatus.CREATED)
-                    .body("Box '" + box.getId() + "' was added successfully.");
+                    .body("Reservation '" + reservation.getId() + "' was added successfully.");
         }
         catch (Exception e)
         {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Error while adding box: " + e.getMessage());
         }
+
+
     }
 
 
-    @DeleteMapping("/delete/{idUser}/{idBox}")
+    @DeleteMapping("/{idUser}/{idBox}")
     public ResponseEntity<?> remove(@PathVariable Integer  idUser, @PathVariable Integer  idBox)
     {
         try
         {
-            reservationService.deleteStudent(idUser, idBox);
+            reservationService.deleteReservation(idUser, idBox);
             return ResponseEntity.ok("User with id " + idUser + " was deleted successfully.");
         }
         catch (UnexistingObjectException e)
@@ -77,14 +78,20 @@ public class ReservationController
         }
     }
 
-    @GetMapping("/all")
+    @GetMapping
     public ResponseEntity<List<Reservation>> getAll()
     {
-        List<Reservation> boxes = reservationService.listAll();
-        return ResponseEntity.ok(boxes);
+        List<Reservation> reservations = reservationService.listAll();
+        return ResponseEntity.ok(reservations);
     }
 
-    @PutMapping("/modify/{id}")
+    @GetMapping("/{idUser}/{idBox}")
+    public ResponseEntity<Reservation> getReservation(@PathVariable Integer  idUser, @PathVariable Integer  idBox) throws UnexistingObjectException {
+        Reservation reservation = reservationService.getReservation(idUser, idBox);
+        return ResponseEntity.ok(reservation);
+    }
+
+    @PutMapping("/{id}")
     public ResponseEntity<?> modifyReservation(@PathVariable ReservationId id, @RequestBody Reservation newReservation)
     {
         try

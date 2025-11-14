@@ -27,7 +27,7 @@ public class UserService {
         log.info("L'utilisateur {} a été ajouté avec succès !", user.getSurName(),  user.getFirstName());
     }
 
-    public boolean deleteUser(Long id)
+    public boolean deleteUser(Integer id)
     {
         Optional<User> result = userRepository.findById(id);
 
