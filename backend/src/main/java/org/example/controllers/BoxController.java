@@ -13,6 +13,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/box")
+@CrossOrigin(origins = "http://localhost:4200")
 @Transactional
 public class BoxController
 {
@@ -43,7 +44,7 @@ public class BoxController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PostMapping("")
+    @PostMapping()
     public ResponseEntity<?> add(@RequestBody Box box)
     {
         try
@@ -139,7 +140,7 @@ public class BoxController
      * @return a {@link ResponseEntity} containing the list of all {@link Box} objects
      *         and the HTTP status {@code 200 (OK)} if successful.
      */
-    @GetMapping("/all")
+    @GetMapping()
     public ResponseEntity<List<Box>> getAll()
     {
         List<Box> boxes = boxService.listAll();
