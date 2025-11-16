@@ -1,6 +1,8 @@
 package org.example.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,10 +20,12 @@ public class Box
     private Integer id;
 
     @Setter
+    @NotBlank(message = "Name cannot be empty")
     @Column(name = "nom", nullable = false, length = 100)
     private String name;
 
     @Setter
+    @NotNull(message = "Quantity cannot be empty")
     @Column(name = "quantite", nullable = false)
     private Integer quantity;
 
@@ -31,6 +35,7 @@ public class Box
 
     @Setter
     @ManyToOne
+    @NotNull(message = "Coordinate cannot be empty")
     @JoinColumn(name = "coordonnees_id", nullable = false)
     private Coordinate coordinate;
 }

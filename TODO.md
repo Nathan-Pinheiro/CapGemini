@@ -2,6 +2,7 @@ Sarra :
 - Make login page
 - Make create account page
 - Make profil page
+- [OPTIONAL] Adds a proper testing
 
 Nathan :
 - [OPTIONAL] add security for loggin system (same as other project)
@@ -13,3 +14,4 @@ Nathan :
 Marvin :
 - Add reservation button on map
 - Add reservation counter on box/{id} page
+- [OPTIONAL] Adds a proper testing

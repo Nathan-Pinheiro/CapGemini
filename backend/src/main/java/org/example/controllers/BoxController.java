@@ -1,5 +1,6 @@
 package org.example.controllers;
 
+import jakarta.validation.Valid;
 import org.example.entities.Box;
 import org.example.exceptions.UnexistingObjectException;
 import org.example.services.BoxService;
@@ -9,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/box")
@@ -34,8 +34,8 @@ public class BoxController
      *   "quantity": 5,
      *   "description": "Contains various tools",
      *   "coordinate": {
-     *     "x": 10.5,
-     *     "y": 7.2
+     *     "longitude": 10.5,
+     *     "latitude": 7.2
      *   }
      * }
      * </pre>
@@ -44,12 +44,11 @@ public class BoxController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PostMapping()
-    public ResponseEntity<?> add(@RequestBody Box box)
+    @PostMapping
+    public ResponseEntity<?> add(@Valid @RequestBody Box box)
     {
         boxService.addBox(box);
-        return ResponseEntity.status(HttpStatus.CREATED)
-            .body("Box '" + box.getName() + "' was added successfully.");
+        return ResponseEntity.status(HttpStatus.CREATED).body(box);
     }
 
     /**
@@ -76,11 +75,11 @@ public class BoxController
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
     @PutMapping("/{id}")
-    public ResponseEntity<?> modify(@PathVariable Integer id, @RequestBody Box box) throws UnexistingObjectException
+    public ResponseEntity<?> modify(@PathVariable Integer id, @Valid @RequestBody Box box) throws UnexistingObjectException
     {
         boxService.modifyBox(id, box);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body("Box '" + box.getName() + "' was added successfully.");
+                .body(box);
     }
 
     /**
