@@ -1,39 +1,41 @@
-<div class="boxes-container">
-  <h2>Book Boxes Management</h2>
-  
-  <div *ngIf="loading" class="loading">
-    <p>Loading boxes...</p>
-  </div>
-
-  <div *ngIf="error && !loading" class="error">
-    <p>{{ error }}</p>
-    <button (click)="loadBoxes()" class="retry-btn">Retry</button>
-  </div>
-
-  <div *ngIf="!loading && !error" class="table-container">
-    <div class="table-header">
-      <p>Total boxes: {{ boxes.length }}</p>
-      <button (click)="addNewBox()" class="add-btn">Add New Box</button>
+<body>
+  <div class="boxes-container">
+    <h2>Book Boxes Management</h2>
+    
+    <div *ngIf="loading" class="loading">
+      <p>Loading boxes...</p>
     </div>
 
-    <table *ngIf="boxes.length > 0" class="boxes-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let box of boxes" (click)="viewBoxDetails(box.id!)" class="clickable-row">
-          <td>{{ box.id }}</td>
-          <td>{{ box.name }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <div *ngIf="error && !loading" class="error">
+      <p>{{ error }}</p>
+      <button (click)="loadBoxes()" class="retry-btn">Retry</button>
+    </div>
 
-    <div *ngIf="boxes.length === 0" class="empty-state">
-      <p>No boxes found.</p>
-      <button (click)="addNewBox()" class="add-btn">Add First Box</button>
+    <div *ngIf="!loading && !error" class="table-container">
+      <div class="table-header">
+        <p>Total boxes: {{ boxes.length }}</p>
+        <button (click)="addNewBox()" class="add-btn">Add New Box</button>
+      </div>
+
+      <table *ngIf="boxes.length > 0" class="boxes-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let box of boxes" (click)="viewBoxDetails(box.id!)" class="clickable-row">
+            <td>{{ box.id }}</td>
+            <td>{{ box.name }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="boxes.length === 0" class="empty-state">
+        <p>No boxes found.</p>
+        <button (click)="addNewBox()" class="add-btn">Add First Box</button>
+      </div>
     </div>
   </div>
-</div>
+</body>

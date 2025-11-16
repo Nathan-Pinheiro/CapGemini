@@ -2,10 +2,11 @@
   <a routerLink="/about">
     <img src="/namasta-logo.png" alt="Namasta Logo" class="nav-logo">
   </a>
-  <a routerLink="/" class="nav-link">Home</a>
-  <a routerLink="/box/all" class="nav-link">Boxes</a>
-  <a routerLink="/map" class="nav-link">Map</a>
-  <a routerLink="/users" class="nav-link">Users</a>
+  <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+  <a routerLink="/box/all" class="nav-link" routerLinkActive="active">Boxes</a>
+  <a routerLink="/map" class="nav-link" routerLinkActive="active">Map</a>
+  <!-- If logged in => "Name + disconnect button" -->
+  <!-- If not logged in => "Log in button" -->
 </nav>
 
-<router-outlet />
+<router-outlet/>

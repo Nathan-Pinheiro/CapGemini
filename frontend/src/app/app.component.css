@@ -1,8 +1,8 @@
 .main-nav {
   padding: 1rem;
-  background-color: #f5f5f5;
-  border-bottom: 1px solid #ddd;
-  user-select: none; /* Prevent text selection */
+  background: #384454;
+  color: #D4D3DC;
+  user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -11,6 +11,8 @@
 }
 
 .main-nav a {
+  font-weight: 800;
+  font-size: large;
   text-decoration: none;
 }
 
@@ -36,7 +38,7 @@
 .nav-link {
   margin-right: 2rem;
   text-decoration: none;
-  color: #333;
+  color: #D4D3DC;
   font-weight: 500;
   padding: 0.5rem 1rem;
   border-radius: 4px;
@@ -45,16 +47,15 @@
 }
 
 .nav-link:hover {
-  background-color: #e9ecef;
-  color: #007bff;
+  background-color: rgba(212, 211, 220, 0.1);
+  color: #E1A624;
 }
 
 .nav-link:last-child {
   margin-right: 0;
 }
 
-/* Active link styling */
 .nav-link.active {
-  background-color: #007bff;
-  color: white;
+  color: #E1A624;
+  font-weight: 700;
 }
