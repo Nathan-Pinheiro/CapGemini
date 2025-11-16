@@ -117,7 +117,7 @@ class BoxControllerTest
         Mockito.when(boxService.listAll()).thenReturn(boxes);
 
         mockMvc.perform(
-            get("/box/all")
+            get("/box")
         )
         .andExpect(status().isOk())
         .andExpect(jsonPath("$[0].name").value("Test Box"))

@@ -47,17 +47,9 @@ public class BoxController
     @PostMapping()
     public ResponseEntity<?> add(@RequestBody Box box)
     {
-        try
-        {
-            boxService.addBox(box);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                .body("Box '" + box.getName() + "' was added successfully.");
-        }
-        catch (Exception e)
-        {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("Error while adding box: " + e.getMessage());
-        }
+        boxService.addBox(box);
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body("Box '" + box.getName() + "' was added successfully.");
     }
 
     /**
@@ -84,19 +76,11 @@ public class BoxController
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
     @PutMapping("/{id}")
-    public ResponseEntity<?> modify(@PathVariable Integer id, @RequestBody Box box)
+    public ResponseEntity<?> modify(@PathVariable Integer id, @RequestBody Box box) throws UnexistingObjectException
     {
-        try
-        {
-            boxService.modifyBox(id, box);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                    .body("Box '" + box.getName() + "' was added successfully.");
-        }
-        catch (Exception e)
-        {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error while adding box: " + e.getMessage());
-        }
+        boxService.modifyBox(id, box);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body("Box '" + box.getName() + "' was added successfully.");
     }
 
     /**
@@ -107,17 +91,10 @@ public class BoxController
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> remove(@PathVariable Integer id)
+    public ResponseEntity<?> remove(@PathVariable Integer id) throws UnexistingObjectException
     {
-        try
-        {
-            boxService.deleteBox(id);
-            return ResponseEntity.ok("Box with id " + id + " was deleted successfully.");
-        }
-        catch (UnexistingObjectException e)
-        {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-        }
+        boxService.deleteBox(id);
+        return ResponseEntity.ok("Box with id " + id + " was deleted successfully.");
     }
 
     /**
@@ -127,11 +104,11 @@ public class BoxController
      *         and the HTTP status {@code 200 (OK)} if successful.
      */
     @GetMapping("/{id}")
-    public ResponseEntity<?> get(@PathVariable Integer id)
+    public ResponseEntity<?> get(@PathVariable Integer id) throws UnexistingObjectException
     {
-        Optional<Box> box = boxService.search(id);
-        if(box.isPresent()) return ResponseEntity.ok(box.get());
-        else return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Box was not found");
+        return boxService.search(id)
+                .map(ResponseEntity::ok)
+                .orElseThrow(() -> new UnexistingObjectException("Box not found"));
     }
 
     /**
@@ -143,7 +120,6 @@ public class BoxController
     @GetMapping()
     public ResponseEntity<List<Box>> getAll()
     {
-        List<Box> boxes = boxService.listAll();
-        return ResponseEntity.ok(boxes);
+        return ResponseEntity.ok(boxService.listAll());
     }
 }
