@@ -33,6 +33,7 @@ public class ReservationService
 
     public void addReservation(Reservation reservation) throws UnexistingObjectException {
         ReservationId id = reservation.getId();
+        if (reservationRepository.findById(id))
         if (id == null) {
             throw new IllegalArgumentException("Reservation must contain an ID with userId and boxId");
         }
