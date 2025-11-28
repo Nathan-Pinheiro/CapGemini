@@ -17,11 +17,9 @@
 ## /user
 
 ```
-    POST /user
-    GET /user
-    GET /user/{id}
-    DELETE /user/{id}
-    PUT /user/{id}
+    POST /register 
+    POST /login
+    POST /logout
 ```
 
 ## /reservation
