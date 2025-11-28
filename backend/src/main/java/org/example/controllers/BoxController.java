@@ -1,5 +1,6 @@
 package org.example.controllers;
 
+import jakarta.validation.Valid;
 import org.example.entities.Box;
 import org.example.exceptions.UnexistingObjectException;
 import org.example.services.BoxService;
@@ -12,6 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/box")
+@CrossOrigin(origins = "http://localhost:4200")
 @Transactional
 public class BoxController
 {
@@ -32,8 +34,8 @@ public class BoxController
      *   "quantity": 5,
      *   "description": "Contains various tools",
      *   "coordinate": {
-     *     "x": 10.5,
-     *     "y": 7.2
+     *     "longitude": 10.5,
+     *     "latitude": 7.2
      *   }
      * }
      * </pre>
@@ -42,20 +44,11 @@ public class BoxController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PostMapping("/add")
-    public ResponseEntity<?> add(@RequestBody Box box)
+    @PostMapping
+    public ResponseEntity<?> add(@Valid @RequestBody Box box)
     {
-        try
-        {
-            boxService.addBox(box);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                .body("Box '" + box.getName() + "' was added successfully.");
-        }
-        catch (Exception e)
-        {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("Error while adding box: " + e.getMessage());
-        }
+        boxService.addBox(box);
+        return ResponseEntity.status(HttpStatus.CREATED).body(box);
     }
 
     /**
@@ -81,20 +74,12 @@ public class BoxController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PutMapping("/modify/{id}")
-    public ResponseEntity<?> modify(@PathVariable Integer id, @RequestBody Box box)
+    @PutMapping("/{id}")
+    public ResponseEntity<?> modify(@PathVariable Integer id, @Valid @RequestBody Box box) throws UnexistingObjectException
     {
-        try
-        {
-            boxService.modifyBox(id, box);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                    .body("Box '" + box.getName() + "' was added successfully.");
-        }
-        catch (Exception e)
-        {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error while adding box: " + e.getMessage());
-        }
+        boxService.modifyBox(id, box);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(box);
     }
 
     /**
@@ -104,20 +89,12 @@ public class BoxController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> remove(@PathVariable Integer id)
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> remove(@PathVariable Integer id) throws UnexistingObjectException
     {
-        try
-        {
-            boxService.deleteBox(id);
-            return ResponseEntity.ok("Box with id " + id + " was deleted successfully.");
-        }
-        catch (UnexistingObjectException e)
-        {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-        }
+        boxService.deleteBox(id);
+        return ResponseEntity.ok("Box with id " + id + " was deleted successfully.");
     }
-
 
     /**
      * List all existing {@link Box} entities in the database.
@@ -125,10 +102,23 @@ public class BoxController
      * @return a {@link ResponseEntity} containing the list of all {@link Box} objects
      *         and the HTTP status {@code 200 (OK)} if successful.
      */
-    @GetMapping("/all")
+    @GetMapping("/{id}")
+    public ResponseEntity<?> get(@PathVariable Integer id) throws UnexistingObjectException
+    {
+        return boxService.search(id)
+                .map(ResponseEntity::ok)
+                .orElseThrow(() -> new UnexistingObjectException("Box not found"));
+    }
+
+    /**
+     * List all existing {@link Box} entities in the database.
+     *
+     * @return a {@link ResponseEntity} containing the list of all {@link Box} objects
+     *         and the HTTP status {@code 200 (OK)} if successful.
+     */
+    @GetMapping()
     public ResponseEntity<List<Box>> getAll()
     {
-        List<Box> boxes = boxService.listAll();
-        return ResponseEntity.ok(boxes);
+        return ResponseEntity.ok(boxService.listAll());
     }
 }
