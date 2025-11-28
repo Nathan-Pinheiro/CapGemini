@@ -32,13 +32,23 @@ public class ReservationService
     private BoxRepository boxRepository;
 
     public void addReservation(Reservation reservation) throws UnexistingObjectException {
+
         ReservationId id = reservation.getId();
-        if (reservationRepository.findById(id))
+
         if (id == null) {
             throw new IllegalArgumentException("Reservation must contain an ID with userId and boxId");
         }
+
+        // Vérification existence réservation
+        if (reservationRepository.findById(id).isPresent()) {
+            throw new IllegalArgumentException("Reservation already exists: " + id);
+        }
+
+        // Vérification existence user
         User user = userRepository.findById(id.getUserId())
                 .orElseThrow(() -> new UnexistingObjectException("User not found: " + id.getUserId()));
+
+        // Vérification existence box
         Box box = boxRepository.findById(id.getBoxId())
                 .orElseThrow(() -> new UnexistingObjectException("Box not found: " + id.getBoxId()));
 
@@ -49,6 +59,7 @@ public class ReservationService
 
         log.info("Reservation (id: {}) was added successfully", reservation.getId());
     }
+
 
 
     public void deleteReservation(Integer userId, Integer boxId) throws UnexistingObjectException
