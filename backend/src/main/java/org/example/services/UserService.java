@@ -1,15 +1,11 @@
 package org.example.services;
 
-import org.example.entities.Box;
-import org.example.entities.Coordinate;
 import org.example.entities.User;
-import org.example.exceptions.UnexistingObjectException;
 import org.example.repositories.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -22,24 +18,42 @@ public class UserService {
     @Autowired
     private UserRepository userRepository;
 
-    public void addUser(User user) {
+    public boolean addUser(User user) {
         userRepository.save(user);
-        log.info("L'utilisateur {} a été ajouté avec succès !", user.getSurName(),  user.getFirstName());
+        log.info("L'utilisateur {} a été ajouté avec succès !", user.getUsername());
+        return true;
     }
 
-    public boolean deleteUser(Long id)
+    public boolean deleteUserById(Integer id)
     {
         Optional<User> result = userRepository.findById(id);
 
         if (result.isEmpty())
         {
-            log.warn("Le user d'id : '{}' n'à pas été trouvé", id); // faire exception
+            log.warn("L'utilisateur d'id : '{}' n'à pas été trouvé", id); // faire exception
             return false;
         }
         else
         {
             userRepository.deleteById(id);
-            log.info("Le user d'id : '{}' à été supprimé avec succès !", id);
+            log.info("L'utilisateur d'id : '{}' à été supprimé avec succès !", id);
+            return true;
+        }
+    }
+
+    public boolean deleteUserByUsername(String usernameToDelete)
+    {
+        Optional<User> result = userRepository.findByUsername(usernameToDelete);
+
+        if (result.isEmpty())
+        {
+            log.warn("L'utilisateur {} n'à pas été trouvé", usernameToDelete); // faire exception
+            return false;
+        }
+        else
+        {
+            userRepository.delete(result.get());
+            log.info("L'utilisateur {} à été supprimé avec succès !", usernameToDelete);
             return true;
         }
     }
@@ -49,33 +63,94 @@ public class UserService {
         return userRepository.findAll();
     }
 
-    public void modifyUserUsername(Long id, User changingUser, String newUserName )
+
+
+    public boolean modifyUserUsername(Integer id, String newUserName )
     {
 
-        changingUser.setUsername(newUserName);
-        userRepository.save(changingUser);
+        Optional <User> result = userRepository.findById(id);
 
-        log.info("User '{}' (id: {}) was modified successfully", changingUser.getSurName(), id);
+        if (result.isEmpty())
+        {
+            log.warn("L'utilisateur correspondant à l'identifiant : '{}'  n'à pas été trouvé", id); // faire exception
+            return false;
+        }
+        else{
+            User changingUser = result.get();
+            changingUser.setUsername(newUserName);
+            userRepository.save(changingUser);
+            log.info("Le username de l'utilisateur '{}' correspondant à l'identifiant : '{}' a été modifié avec succès", changingUser.getSurName(), id);
+            return true;
+        }
     }
 
-    public void modifyUserPassword(Long id, User changingUser, String newPassword )
+    public boolean modifyUserPassword(Integer id, String newPassword )
     {
 
-        changingUser.setPassword(newPassword);
-        userRepository.save(changingUser);
+        Optional <User> result = userRepository.findById(id);
 
-        log.info("User '{}' (id: {}) was modified successfully", changingUser.getSurName(), id);
+        if (result.isEmpty())
+        {
+            log.warn("L'utilisateur correspondant à l'identifiant : '{}'  n'à pas été trouvé", id); // faire exception
+            return false;
+        }
+        else{
+            User changingUser = result.get();
+            changingUser.setPassword(newPassword);
+            userRepository.save(changingUser);
+            log.info("Le mot de passe de l'utilisateur '{}' correspondant à l'identifiant : '{}' a été modifié avec succès", changingUser.getSurName(), id);
+            return true;
+        }
     }
 
-    public void modifyUserMail(Long id, User changingUser, String newMail )
+    public boolean modifyUserMail(Integer id, String newMail )
     {
 
-        changingUser.setPassword(newMail);
-        userRepository.save(changingUser);
+        Optional <User> result = userRepository.findById(id);
 
-        log.info("User '{}' (id: {}) was modified successfully", changingUser.getSurName(), id);
+        if (result.isEmpty())
+        {
+            log.warn("L'utilisateur correspondant à l'identifiant : '{}'  n'à pas été trouvé", id); // faire exception
+            return false;
+        }
+        else{
+            User changingUser = result.get();
+            changingUser.setMail(newMail);
+            userRepository.save(changingUser);
+            log.info("Le mail de l'utilisateur '{}' correspondant à l'identifiant : '{}' a été modifié avec succès", changingUser.getSurName(), id);
+            return true;
+        }
     }
 
+    public boolean updateUser(Integer id, String newUsername, String newMail, String newPassword) {
+
+        Optional<User> result = userRepository.findById(id);
+
+        if (result.isEmpty()) {
+            log.warn("L'utilisateur avec l'id '{}' n'a pas été trouvé", id);
+            return false;
+        } else {
+            User user = result.get();
+
+            if (newUsername != null) {
+                user.setUsername(newUsername);
+                log.info("Username modifié pour '{}'", user.getSurName());
+            }
+            if (newMail != null) {
+                user.setMail(newMail);
+                log.info("Email modifié pour '{}'", user.getSurName());
+            }
+            if (newPassword != null) {
+                user.setPassword(newPassword);
+                log.info("Mot de passe modifié pour '{}'", user.getSurName());
+            }
+
+            userRepository.save(user);
+            log.info("Utilisateur '{}' (id:{}) mis à jour avec succès", user.getSurName(), id);
+
+            return true;
+        }
+    }
 
 
 }

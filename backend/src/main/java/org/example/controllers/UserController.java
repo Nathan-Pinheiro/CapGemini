@@ -5,10 +5,13 @@ import org.example.services.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+
+//faire exceptions appropriées
+
 
 @RestController
 @RequestMapping("/api/users")
@@ -19,68 +22,54 @@ public class UserController {
     @Autowired
     private UserService userService;
 
+
+    //gérer avec un if si le mec n'entre pas tout le nécessaire pr créer un utilisateur dire impossible
     @PostMapping("/add")
-    public ResponseEntity<String> addUser(@RequestBody User user) {
+    public String addUser(@RequestBody User user) {
         userService.addUser(user);
-        log.info("Utilisateur ajouté : {} {}", user.getFirstName(), user.getSurName());
-        return ResponseEntity.ok("Utilisateur ajouté avec succès !");
+        return "Utilisateur ajouté avec succès !";
     }
 
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deleteUser(@PathVariable Long id) {
-        boolean deleted = userService.deleteUser(id);
+    @DeleteMapping("/username/{username}")
+    public String deleteUserByUsername(@PathVariable String username) {
+        boolean deleted = userService.deleteUserByUsername(username);
         if (deleted) {
-            return ResponseEntity.ok("Utilisateur supprimé avec succès !");
+            return "Utilisateur supprimé avec succès";
         } else {
-            return ResponseEntity.notFound().build();
+            return "Utilisateur introuvable";
         }
     }
 
-    @GetMapping("/list")
-    public ResponseEntity<List<User>> listAll() {
-        List<User> users = userService.listAll();
-        return ResponseEntity.ok(users);
+    @DeleteMapping("/{id}")
+    public String deleteUserById(@PathVariable Integer id) {
+        boolean deleted = userService.deleteUserById(id);
+        if (deleted) {
+            return "Utilisateur supprimé avec succès";
+        } else {
+            return "Utilisateur introuvable";
+        }
     }
 
-    @PutMapping("/{id}/username")
-    public ResponseEntity<String> modifyUsername(@PathVariable Long id,
-                                                 @RequestParam String newUsername) {
-        User user = userService.listAll().stream()
-                .filter(u -> u.getId().equals(id))
-                .findFirst()
-                .orElse(null);
-        if (user == null)
-            return ResponseEntity.notFound().build();
-
-        userService.modifyUserUsername(id, user, newUsername);
-        return ResponseEntity.ok("Username modifié avec succès !");
+    @GetMapping
+    public List<User> listAllUsers() {
+        return userService.listAll();
     }
 
-    @PutMapping("/{id}/password")
-    public ResponseEntity<String> modifyPassword(@PathVariable Long id,
-                                                 @RequestParam String newPassword) {
-        User user = userService.listAll().stream()
-                .filter(u -> u.getId().equals(id))
-                .findFirst()
-                .orElse(null);
-        if (user == null)
-            return ResponseEntity.notFound().build();
+    @PutMapping("/{id}")
+    public String updateUser(
+            @PathVariable Integer id,
+            @RequestBody Map<String, Object> body){
+        String username = (String) body.get("username");
+        String mail = (String) body.get("mail");
+        String password = (String) body.get("password");
 
-        userService.modifyUserPassword(id, user, newPassword);
-        return ResponseEntity.ok("Mot de passe modifié avec succès !");
-    }
+        boolean updated = userService.updateUser(id, username, mail, password);
 
-    @PutMapping("/{id}/mail")
-    public ResponseEntity<String> modifyMail(@PathVariable Long id,
-                                             @RequestParam String newMail) {
-        User user = userService.listAll().stream()
-                .filter(u -> u.getId().equals(id))
-                .findFirst()
-                .orElse(null);
-        if (user == null)
-            return ResponseEntity.notFound().build();
-
-        userService.modifyUserMail(id, user, newMail);
-        return ResponseEntity.ok("Email modifié avec succès !");
+        if (updated) {
+            return "Utilisateur mis à jour avec succès";
+        } else {
+            return "Utilisateur introuvable";
+        }
     }
 }
+
