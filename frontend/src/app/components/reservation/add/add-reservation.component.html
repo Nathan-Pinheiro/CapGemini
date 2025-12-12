@@ -1,0 +1,64 @@
+<div class="add-reservation-container">
+  <div class="form-container">
+    <form (ngSubmit)="onSubmit()" #reservationForm="ngForm" class="add-reservation-form">
+
+
+      <div *ngIf="error" class="error">
+        {{ error }}
+      </div>
+
+      <div class="form-group">
+        <label for="boxSelect">Box *</label>
+        <select
+          id="boxSelect"
+          name="box"
+          [(ngModel)]="reservation.idBox"
+          required
+          class="form-control"
+        >
+          <option [ngValue]="null">-- Choose a box --</option>
+          <option *ngFor="let b of boxes" [ngValue]="b.id">{{ b.name }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="userSelect">User *</label>
+        <select
+          id="userSelect"
+          name="user"
+          [(ngModel)]="reservation.idUser"
+          required
+          class="form-control"
+        >
+          <option [ngValue]="null">-- Choose an user --</option>
+          <option *ngFor="let u of users" [ngValue]="u.id">{{ u.name || u.username || ('User ' + u.id) }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantity *</label>
+        <input
+          type="number"
+          id="quantity"
+          name="quantity"
+          [(ngModel)]="reservation.quantity"
+          required
+          min="1"
+          class="form-control"
+          placeholder="Entrez la quantité"
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="button" (click)="goBack()" class="cancel-btn">Cancel</button>
+        <button
+          type="submit"
+          [disabled]="!reservationForm.form.valid || loading"
+          class="submit-btn"
+        >
+          {{ loading ? 'Réservation...' : 'Validate' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

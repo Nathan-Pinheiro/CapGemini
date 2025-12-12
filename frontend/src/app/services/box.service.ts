@@ -55,4 +55,5 @@ export class BoxService {
   deleteBox(id: number): Observable<any> {
     return this.http.delete(`${this.baseUrl}/${id}`);
   }
+  
 }

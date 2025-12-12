@@ -1,0 +1,43 @@
+<body>
+  <div class="boxes-container">
+    <h2>Boxes Reservation Management</h2>
+    
+    <div *ngIf="loading" class="loading">
+      <p>Loading reservations...</p>
+    </div>
+
+    <div *ngIf="error && !loading" class="error">
+      <p>{{ error }}</p>
+      <button (click)="loadReservations()" class="retry-btn">Retry</button>
+    </div>
+
+    <div *ngIf="!loading && !error" class="table-container">
+      <div class="table-header">
+        <p>Total reservations: {{ reservations.length }}</p>
+        <button (click)="addNewBox()" class="add-btn">Add New Reservation</button>
+      </div>
+
+      <table *ngIf="reservations.length > 0" class="boxes-table">
+        <thead>
+          <tr>
+            <th>ID box</th>
+            <th>User</th>
+            <th>Quantity reserved</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let reservation of reservations" (click)="viewBoxDetails(reservation.id!)" class="clickable-row">
+            <td>{{ reservation.id }}</td>
+            <td>{{ reservation.idBox }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="reservations.length === 0" class="empty-state">
+        <p>No reservations found.</p>
+        <button (click)="addNewBox()" class="add-btn">Add First Reservation</button>
+      </div>
+    </div>
+  </div>
+</body>
