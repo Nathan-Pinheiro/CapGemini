@@ -14,9 +14,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -48,8 +46,9 @@ class UserControllerTest {
 
 
     @Test
-    void testAddUser_ShouldReturnSuccessMessage() throws Exception {
-        when(userService.addUser(any(User.class))).thenReturn(true);
+    void testAddUser_ShouldReturnSuccessMessage() throws Exception
+    {
+        doNothing().when(userService).addUser(any(User.class));
 
         mockMvc.perform(post("/api/users/add")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -101,6 +100,4 @@ class UserControllerTest {
                 .andExpect(jsonPath("$[0].username").value("namasta"))
                 .andExpect(jsonPath("$[0].mail").value("sarra.boukraa@gmail.com"));
     }
-
-
 }

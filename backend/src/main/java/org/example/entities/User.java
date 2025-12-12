@@ -14,6 +14,15 @@ import lombok.Setter;
 @Setter
 public class User
 {
+    public User(String username, String surName, String firstName, String mail, String password)
+    {
+        this.username = username;
+        this.firstName = firstName;
+        this.surName = surName;
+        this.mail = mail;
+        this.password = password;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -32,5 +41,4 @@ public class User
 
     @Column(nullable = false)
     private String username;
-
 }

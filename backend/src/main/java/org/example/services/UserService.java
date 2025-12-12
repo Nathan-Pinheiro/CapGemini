@@ -1,27 +1,67 @@
 package org.example.services;
 
+import jakarta.annotation.Nonnull;
+import org.example.dto.RegisterRequest;
 import org.example.entities.User;
+import org.example.exceptions.UserAlreadyExistsException;
 import org.example.repositories.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
 @Service
-public class UserService {
-
+public class UserService implements UserDetailsService
+{
     private static final Logger log = LoggerFactory.getLogger(UserService.class);
 
     @Autowired
     private UserRepository userRepository;
 
-    public boolean addUser(User user) {
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Override
+    public UserDetails loadUserByUsername(@Nonnull String mail) throws UsernameNotFoundException
+    {
+        User user = userRepository.findByMail(mail)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + mail));
+
+        return new org.springframework.security.core.userdetails.User(
+                user.getMail(),
+                user.getPassword(),
+                Collections.emptyList()
+        );
+    }
+
+    public void addUser(User user)
+    {
         userRepository.save(user);
         log.info("L'utilisateur {} a été ajouté avec succès !", user.getUsername());
-        return true;
+    }
+
+    public void registerNewUser(RegisterRequest registerRequest) throws UserAlreadyExistsException
+    {
+        if(userRepository.findByMail(registerRequest.getMail()).isPresent())
+            throw new UserAlreadyExistsException("This mail is already associated");
+
+        User user = new User(
+            registerRequest.getUsername(),
+            registerRequest.getSurName(),
+            registerRequest.getFirstName(),
+            registerRequest.getMail(),
+            passwordEncoder.encode(registerRequest.getPassword())
+        );
+
+        addUser(user);
     }
 
     public boolean deleteUserById(Integer id)
@@ -62,8 +102,6 @@ public class UserService {
     {
         return userRepository.findAll();
     }
-
-
 
     public boolean modifyUserUsername(Integer id, String newUserName )
     {
@@ -151,6 +189,4 @@ public class UserService {
             return true;
         }
     }
-
-
 }

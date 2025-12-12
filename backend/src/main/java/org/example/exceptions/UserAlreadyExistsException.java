@@ -1,8 +1,8 @@
 package org.example.exceptions;
 
-public class UnexistingObjectException extends Exception
+public class UserAlreadyExistsException extends Exception
 {
-    public UnexistingObjectException(String message)
+    public UserAlreadyExistsException(String message)
     {
         super(message);
     }

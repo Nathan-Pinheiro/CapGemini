@@ -1,75 +1,62 @@
 package org.example.controllers;
 
-import org.example.entities.User;
+import jakarta.validation.Valid;
+import org.example.dto.LoginRequest;
+import org.example.dto.LoginResponse;
+import org.example.dto.RegisterRequest;
+import org.example.exceptions.UserAlreadyExistsException;
+import org.example.services.JwtTokenProvider;
 import org.example.services.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.Map;
-
-//faire exceptions appropriées
-
-
 @RestController
-@RequestMapping("/api/users")
-public class UserController {
-
-    private static final Logger log = LoggerFactory.getLogger(UserController.class);
+@RequestMapping("/api/auth")
+public class AuthController
+{
+    private static final Logger log = LoggerFactory.getLogger(AuthController.class);
 
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private AuthenticationManager authenticationManager;
 
-    //gérer avec un if si le mec n'entre pas tout le nécessaire pr créer un utilisateur dire impossible
-    @PostMapping("/add")
-    public String addUser(@RequestBody User user) {
-        userService.addUser(user);
-        return "Utilisateur ajouté avec succès !";
+    @Autowired
+    private JwtTokenProvider jwtTokenProvider;
+
+    @GetMapping("/me")
+    public ResponseEntity<?> getCurrentUser(Authentication authentication)
+    {
+        if (authentication != null && authentication.isAuthenticated())
+            return ResponseEntity.ok(authentication.getName());
+
+        return ResponseEntity.ok("No user currently logged in.");
     }
 
-    @DeleteMapping("/username/{username}")
-    public String deleteUserByUsername(@PathVariable String username) {
-        boolean deleted = userService.deleteUserByUsername(username);
-        if (deleted) {
-            return "Utilisateur supprimé avec succès";
-        } else {
-            return "Utilisateur introuvable";
-        }
+    @PostMapping("/register")
+    public ResponseEntity<?> registerUser(@Valid @RequestBody RegisterRequest registerRequest) throws UserAlreadyExistsException
+    {
+        userService.registerNewUser(registerRequest);
+        return ResponseEntity.ok("User registered successfully!");
     }
 
-    @DeleteMapping("/{id}")
-    public String deleteUserById(@PathVariable Integer id) {
-        boolean deleted = userService.deleteUserById(id);
-        if (deleted) {
-            return "Utilisateur supprimé avec succès";
-        } else {
-            return "Utilisateur introuvable";
-        }
-    }
+    @PostMapping("/login")
+    public ResponseEntity<?> loginUser(@Valid @RequestBody LoginRequest loginRequest)
+    {
+        Authentication authentication = authenticationManager.authenticate(
+            new UsernamePasswordAuthenticationToken(loginRequest.getMail(), loginRequest.getPassword())
+        );
 
-    @GetMapping
-    public List<User> listAllUsers() {
-        return userService.listAll();
-    }
+        String token = jwtTokenProvider.generateToken(authentication);
 
-    @PutMapping("/{id}")
-    public String updateUser(
-            @PathVariable Integer id,
-            @RequestBody Map<String, Object> body){
-        String username = (String) body.get("username");
-        String mail = (String) body.get("mail");
-        String password = (String) body.get("password");
-
-        boolean updated = userService.updateUser(id, username, mail, password);
-
-        if (updated) {
-            return "Utilisateur mis à jour avec succès";
-        } else {
-            return "Utilisateur introuvable";
-        }
+        return ResponseEntity.ok(new LoginResponse(token));
     }
 }
 
