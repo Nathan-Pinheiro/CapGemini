@@ -7,21 +7,18 @@ import org.example.dto.RegisterRequest;
 import org.example.exceptions.UserAlreadyExistsException;
 import org.example.services.JwtTokenProvider;
 import org.example.services.UserService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController
 {
-    private static final Logger log = LoggerFactory.getLogger(AuthController.class);
-
     @Autowired
     private UserService userService;
 
@@ -32,9 +29,11 @@ public class AuthController
     private JwtTokenProvider jwtTokenProvider;
 
     @GetMapping("/me")
-    public ResponseEntity<?> getCurrentUser(Authentication authentication)
+    public ResponseEntity<?> getCurrentUser()
     {
-        if (authentication != null && authentication.isAuthenticated())
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication != null && authentication.isAuthenticated() && !(authentication instanceof org.springframework.security.authentication.AnonymousAuthenticationToken))
             return ResponseEntity.ok(authentication.getName());
 
         return ResponseEntity.ok("No user currently logged in.");
@@ -54,9 +53,14 @@ public class AuthController
             new UsernamePasswordAuthenticationToken(loginRequest.getMail(), loginRequest.getPassword())
         );
 
-        String token = jwtTokenProvider.generateToken(authentication);
+        SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        return ResponseEntity.ok(new LoginResponse(token));
+        String token = jwtTokenProvider.generateToken(authentication);
+        
+        LoginResponse response = new LoginResponse(token);
+        response.setUsername(authentication.getName());
+
+        return ResponseEntity.ok(response);
     }
 }
 

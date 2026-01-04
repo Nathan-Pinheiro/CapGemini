@@ -1,24 +1,28 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, HttpClientModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
   loginForm: FormGroup;
-  private loginUrl = 'http://localhost:8081/api/auth/login';
 
   successMessage = '';
   errorMessage = '';
 
-
-  constructor(private fb: FormBuilder, private http: HttpClient) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {
     this.loginForm = this.fb.group({
       mail: [''],
       password: ['']
@@ -26,17 +30,19 @@ export class LoginComponent {
   }
 
   onSubmit(): void {
-    console.log('SUBMIT déclenché ✅')
+
     this.successMessage = '';
     this.errorMessage = '';
 
     const payload = this.loginForm.value;
 
-    this.http.post(this.loginUrl, payload).subscribe({
-      next: () => {
+    this.authService.login(payload).subscribe({
+      next: (response) => {
         this.successMessage = 'Connexion réussie ';
+        this.router.navigate(['/home']);
       },
-      error: () => {
+      error: (error) => {
+        console.error('Erreur de connexion:', error);
         this.errorMessage = 'Identifiants incorrects ';
       }
     });

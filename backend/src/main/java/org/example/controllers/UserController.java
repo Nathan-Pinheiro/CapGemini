@@ -2,28 +2,19 @@ package org.example.controllers;
 
 import org.example.entities.User;
 import org.example.services.UserService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
 
-//faire exceptions appropriées
-
-
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
-    private static final Logger log = LoggerFactory.getLogger(UserController.class);
-
     @Autowired
     private UserService userService;
 
-
-    //gérer avec un if si le mec n'entre pas tout le nécessaire pr créer un utilisateur dire impossible
     @PostMapping("/add")
     public String addUser(@RequestBody User user) {
         userService.addUser(user);

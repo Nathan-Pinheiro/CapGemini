@@ -4,8 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 
-import javax.management.ConstructorParameters;
-
 /**
  * Data Transfer Object (DTO) for the successful login response.
  * Contains the generated JSON Web Token (JWT) and user details.
