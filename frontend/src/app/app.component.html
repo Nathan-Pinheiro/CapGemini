@@ -1,10 +1,10 @@
 <nav class="main-nav">
-  <a routerLink="/about">
-    <img src="/namasta-logo.png" alt="Namasta Logo" class="nav-logo">
+  <a routerLink="/about" draggable="false">
+    <img src="/namasta-logo.png" alt="Namasta Logo" class="nav-logo" draggable="false">
   </a>
   <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
-  <a routerLink="/box/all" class="nav-link" routerLinkActive="active">Boxes</a>
-  <a routerLink="/map" class="nav-link" routerLinkActive="active">Map</a>
+  <a *ngIf="authService.isAuthenticated()" routerLink="/box/all" class="nav-link" routerLinkActive="active">Boxes</a>
+  <a *ngIf="authService.isAuthenticated()" routerLink="/map" class="nav-link" routerLinkActive="active">Map</a>
   <!-- If logged in => "Name + disconnect button" -->
   <!-- If not logged in => "Log in button" -->
 </nav>

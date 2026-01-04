@@ -6,14 +6,15 @@ import { BoxDetailComponent as BoxDetailComponent } from './components/box/{id}/
 import { AddBoxComponent } from './components/box/add/add-box.component';
 import { MapComponent } from './components/map/map.component';
 import { AboutComponent } from './components/about/about.component';
+import { AuthGuard } from './guard/auth.guard';
 
 export const routes: Routes = [
     {path: '', component : HomeComponent},
-    {path: 'box/all', component : BoxesComponent},
-    {path: 'box/add', component : AddBoxComponent},
-    {path: 'map', component : MapComponent},
-    {path: 'users', component : UsersComponent},
     {path: 'about', component : AboutComponent},
-    {path: 'box/:id', component : BoxDetailComponent},
+    {path: 'box/all', component : BoxesComponent, canActivate: [AuthGuard]},
+    {path: 'box/add', component : AddBoxComponent, canActivate: [AuthGuard]},
+    {path: 'map', component : MapComponent, canActivate: [AuthGuard]},
+    {path: 'users', component : UsersComponent, canActivate: [AuthGuard]},
+    {path: 'box/:id', component : BoxDetailComponent, canActivate: [AuthGuard]},
     { path: '**', redirectTo: '' }
 ];
