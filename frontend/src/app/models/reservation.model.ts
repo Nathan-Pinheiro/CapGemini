@@ -3,8 +3,14 @@ export interface Coordinate {
   longitude: number;
 }
 
+export interface ReservationId {
+  userId?: number;
+  boxId?: number;
+}
+
 export interface Reservation {
-  id?: number;
-  idBox?: number;
-  idUser?: number;
+  id?: ReservationId;
+  quantityReserved?: number;
+  user?: { id: number; firstName?: string; surName?: string; username?: string };
+  box?: { id: number; name?: string };
 }

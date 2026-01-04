@@ -20,16 +20,21 @@
       <table *ngIf="reservations.length > 0" class="boxes-table">
         <thead>
           <tr>
-            <th>ID box</th>
+            <th>Box Name</th>
             <th>User</th>
-            <th>Quantity reserved</th>
+            <th>Quantity Reserved</th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let reservation of reservations" (click)="viewBoxDetails(reservation.id!)" class="clickable-row">
-            <td>{{ reservation.id }}</td>
-            <td>{{ reservation.idBox }}</td>
+          <tr *ngFor="let reservation of reservations" class="clickable-row">
+            <td>{{ reservation.box?.name || 'N/A' }}</td>
+            <td>{{ reservation.user?.firstName || '' }} {{ reservation.user?.surName || '' }}</td>
+            <td>{{ reservation.quantityReserved }}</td>
+            <td>
+              <button (click)="editReservation(reservation.id?.userId!, reservation.id?.boxId!)" class="edit-btn">Modify</button>
+              <button (click)="deleteReservation(reservation.id?.userId!, reservation.id?.boxId!)" class="delete-btn">Delete</button>
+            </td>
           </tr>
         </tbody>
       </table>

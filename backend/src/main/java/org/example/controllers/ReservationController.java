@@ -15,6 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/reservation")
+@CrossOrigin(origins = "http://localhost:4200")
 public class ReservationController
 {
     private final ReservationService reservationService;
@@ -104,6 +105,26 @@ public class ReservationController
         {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Error while adding reservation: " + e.getMessage());
+        }
+    }
+
+    @PutMapping("/{idUser}/{idBox}")
+    public ResponseEntity<?> modifyReservationByIds(@PathVariable Integer idUser, @PathVariable Integer idBox, @RequestBody Reservation newReservation)
+    {
+        try
+        {
+            ReservationId id = new ReservationId(idUser, idBox);
+            reservationService.modifyReservation(id, newReservation);
+            return ResponseEntity.ok("Reservation was updated successfully.");
+        }
+        catch (UnexistingObjectException e)
+        {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
+        catch (Exception e)
+        {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error while updating reservation: " + e.getMessage());
         }
     }
 }

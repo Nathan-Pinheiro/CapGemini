@@ -33,11 +33,12 @@ export class ReservationService {
 
   /**
    * Delete a reservation
-   * @param id - Box ID
+   * @param userId - User ID
+   * @param boxId - Box ID
    * @returns Observable<any>
    */
-  deleteReservation(id: number): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/${id}`);
+  deleteReservation(userId: number, boxId: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/${userId}/${boxId}`);
   }
 
   /**
@@ -47,6 +48,27 @@ export class ReservationService {
    */
   addReservation(reservation: Reservation): Observable<any> {
     return this.http.post(this.baseUrl, reservation);
+  }
+
+  /**
+   * Get a specific reservation by userId and boxId
+   * @param userId - User ID
+   * @param boxId - Box ID
+   * @returns Observable<Reservation>
+   */
+  getReservation(userId: number, boxId: number): Observable<Reservation> {
+    return this.http.get<Reservation>(`${this.baseUrl}/${userId}/${boxId}`);
+  }
+
+  /**
+   * Update a reservation
+   * @param userId - User ID
+   * @param boxId - Box ID
+   * @param reservation - Updated reservation object
+   * @returns Observable<any>
+   */
+  updateReservation(userId: number, boxId: number, reservation: Reservation): Observable<any> {
+    return this.http.put(`${this.baseUrl}/${userId}/${boxId}`, reservation);
   }
   
 }

@@ -8,6 +8,7 @@ import { MapComponent } from './components/map/map.component';
 import { AboutComponent } from './components/about/about.component';
 import { ReservationComponent } from './components/reservation/all/reservation.component';
 import { AddReservationComponent } from './components/reservation/add/add-reservation.component';
+import { EditReservationComponent } from './components/reservation/edit/edit-reservation.component';
 
 export const routes: Routes = [
     {path: '', component : HomeComponent},
@@ -16,6 +17,7 @@ export const routes: Routes = [
     {path: 'map', component : MapComponent},
     {path: 'reservation', component : ReservationComponent},
     {path: 'reservation/add', component : AddReservationComponent},
+    {path: 'reservation/edit/:userId/:boxId', component : EditReservationComponent},
     {path: 'users', component : UsersComponent},
     {path: 'about', component : AboutComponent},
     {path: 'box/:id', component : BoxDetailComponent},

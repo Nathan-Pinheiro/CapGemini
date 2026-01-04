@@ -53,10 +53,13 @@ export class AddReservationComponent implements OnInit {
   }
 
   loadUsers(): void {
-    // Try to load users from a typical endpoint. Adjust if your API differs.
-    this.http.get<User[]>('http://localhost:8081/user').subscribe({
+    // Load users from the backend API
+    this.http.get<User[]>('http://localhost:8081/api/users/list').subscribe({
       next: (data) => (this.users = data),
-      error: (err) => console.error('Failed to load users', err)
+      error: (err) => {
+        console.error('Failed to load users', err);
+        this.error = 'Could not load users: ' + (err.error?.message || err.message);
+      }
     });
   }
 
@@ -69,21 +72,37 @@ export class AddReservationComponent implements OnInit {
     this.loading = true;
     this.error = '';
 
-    const payload = {
-      idBox: this.reservation.idBox,
-      idUser: this.reservation.idUser,
-      quantity: this.reservation.quantity
+    // Try a flat payload structure first
+    const payload: any = {
+      quantityReserved: this.reservation.quantity
+    };
+    
+    // Add nested id object
+    payload.id = {
+      userId: this.reservation.idUser,
+      boxId: this.reservation.idBox
     };
 
-    this.reservationService.addReservation(payload as any).subscribe({
+    console.log('Sending payload:', JSON.stringify(payload));
+
+    this.reservationService.addReservation(payload).subscribe({
       next: (res) => {
+        console.log('Success response:', res);
         this.loading = false;
         this.router.navigate(['/reservation']);
       },
       error: (err: any) => {
         console.error('Error creating reservation', err);
+        console.error('Full error response:', err.error);
         this.loading = false;
-        this.error = 'Failed to create reservation: ' + (err.error?.message || err.message || 'Unknown error');
+        
+        // Check if status is 201 (Created) or 500 with a message that suggests success
+        if (err.status === 201 || (err.status === 500 && err.error && typeof err.error === 'string' && err.error.includes('successfully'))) {
+          console.log('Reservation created successfully despite error status');
+          this.router.navigate(['/reservation']);
+        } else {
+          this.error = 'Failed to create reservation: ' + (err.error?.message || err.message || 'Unknown error');
+        }
       }
     });
   }

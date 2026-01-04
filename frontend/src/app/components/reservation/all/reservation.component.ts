@@ -41,9 +41,9 @@ export class ReservationComponent implements OnInit {
     });
   }
 
-  deleteReservation(id: number): void {
-    if (confirm('Are you sure you want to delete this box?')) {
-      this.reservationService.deleteReservation(id).subscribe({
+  deleteReservation(userId: number, boxId: number): void {
+    if (confirm('Are you sure you want to delete this reservation?')) {
+      this.reservationService.deleteReservation(userId, boxId).subscribe({
         next: (response) => {
           console.log('Box deleted successfully:', response);
           this.loadReservations(); // Reload the list after deletion
@@ -60,6 +60,10 @@ export class ReservationComponent implements OnInit {
         }
       });
     }
+  }
+
+  editReservation(userId: number, boxId: number): void {
+    this.router.navigate(['/reservation/edit', userId, boxId]);
   }
 
   viewBoxDetails(id: number): void {
