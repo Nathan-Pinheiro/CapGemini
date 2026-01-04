@@ -18,6 +18,9 @@ public class ReservationId implements Serializable
     @Column(name = "boite_id")
     private Integer boxId;
 
+    public ReservationId(int i, int i1) {
+    }
+
     @Override
     public boolean equals(Object o)
     {

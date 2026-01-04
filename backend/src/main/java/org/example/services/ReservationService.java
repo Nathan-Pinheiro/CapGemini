@@ -1,8 +1,7 @@
 package org.example.services;
 
 import org.example.entities.Reservation;
-import org.example.entities.User;
-import org.example.entities.Box;
+import org.example.entities.ReservationId;
 import org.example.exceptions.UnexistingObjectException;
 import org.example.repositories.ReservationRepository;
 import org.slf4j.Logger;
@@ -17,7 +16,7 @@ import java.util.List;
 @Transactional
 public class ReservationService
 {
-    private static final Logger log = LoggerFactory.getLogger(BoxService.class);
+    private static final Logger log = LoggerFactory.getLogger(ReservationService.class);
 
     @Autowired
     private ReservationRepository reservationRepository;
@@ -28,8 +27,9 @@ public class ReservationService
         log.info("Reservation (id: {}) was added successfully", reservation.getId());
     }
 
-    public void deleteStudent(Long id) throws UnexistingObjectException
+    public void deleteStudent(Integer idUser, Integer idBox) throws UnexistingObjectException
     {
+        ReservationId id = new ReservationId(idUser, idBox);
         Reservation reservation = reservationRepository
                 .findById(id)
                 .orElseThrow(
@@ -41,18 +41,19 @@ public class ReservationService
     }
 
     @Transactional
-    public void modify(Long id, Reservation newReservation, User user, Box box) throws UnexistingObjectException
+    public void modifyReservation(Integer  idUser, Integer  idBox, Reservation newReservation) throws UnexistingObjectException
     {
+        ReservationId id = new ReservationId(idUser, idBox);
         Reservation reservation = reservationRepository
                 .findById(id)
                 .orElseThrow(
-                        () -> new UnexistingObjectException("No reservation with id: '" + id + "' was found")
+                        () -> new UnexistingObjectException("No reservation with id: '" + idUser + "' was found")
                 );
 
         reservation.setQuantityReserved(newReservation.getQuantityReserved());
         reservation.setUser(newReservation.getUser());
-        reservation.setUser(user);
-        reservation.setBox(box);
+        reservation.setUser(newReservation.getUser());
+        reservation.setBox(newReservation.getBox());
 
         reservationRepository.save(reservation);
 

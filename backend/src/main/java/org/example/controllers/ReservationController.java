@@ -1,5 +1,6 @@
 package org.example.controllers;
 
+
 import org.example.entities.Reservation;
 import org.example.exceptions.UnexistingObjectException;
 import org.example.services.ReservationService;
@@ -38,7 +39,7 @@ public class ReservationController
      * @return a {@link ResponseEntity} containing a success message and HTTP status {@code 201 (Created)}
      *         if successful, or {@code 500 (Internal Server Error)} otherwise
      */
-    @PostMapping("/add")
+    @PostMapping("")
     public ResponseEntity<?> add(@RequestBody Reservation box)
     {
         try
@@ -55,13 +56,13 @@ public class ReservationController
     }
 
 
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> remove(@PathVariable Long id)
+    @DeleteMapping("/{idUser}/{idBox}")
+    public ResponseEntity<?> remove(@PathVariable Integer  idUser, @PathVariable Integer  idBox)
     {
         try
         {
-            reservationService.deleteStudent(id);
-            return ResponseEntity.ok("Box with id " + id + " was deleted successfully.");
+            reservationService.deleteStudent(idUser, idBox);
+            return ResponseEntity.ok("User with id " + idUser + " was deleted successfully.");
         }
         catch (UnexistingObjectException e)
         {
@@ -79,5 +80,21 @@ public class ReservationController
     {
         List<Reservation> boxes = reservationService.listAll();
         return ResponseEntity.ok(boxes);
+    }
+
+    @PutMapping("/{idUser}/{idBox}")
+    public ResponseEntity<?> modifyReservation(@PathVariable Integer  idUser, @PathVariable Integer  idBox, @RequestBody Reservation newReservation)
+    {
+        try
+        {
+            reservationService.modifyReservation(idUser, idBox, newReservation);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body("Reservation '" + newReservation.getId() + "' was added successfully.");
+        }
+        catch (Exception e)
+        {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error while adding reservation: " + e.getMessage());
+        }
     }
 }
