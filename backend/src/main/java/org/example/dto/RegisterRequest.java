@@ -11,11 +11,11 @@ import lombok.*;
 public class RegisterRequest
 {
     @NotBlank
-    @Size(min = 3, max = 20)
+    @Size(min = 3, max = 30)
     private String firstName;
 
     @NotBlank
-    @Size(min = 3, max = 20)
+    @Size(min = 3, max = 30)
     private String surName;
 
     @NotBlank

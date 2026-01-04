@@ -6,6 +6,8 @@ import { BoxDetailComponent as BoxDetailComponent } from './components/box/{id}/
 import { AddBoxComponent } from './components/box/add/add-box.component';
 import { MapComponent } from './components/map/map.component';
 import { AboutComponent } from './components/about/about.component';
+import { LoginComponent } from './components/login/login.component';
+import { RegisterComponent } from './components/register/register.component';
 
 export const routes: Routes = [
     {path: '', component : HomeComponent},
@@ -15,5 +17,7 @@ export const routes: Routes = [
     {path: 'users', component : UsersComponent},
     {path: 'about', component : AboutComponent},
     {path: 'box/:id', component : BoxDetailComponent},
+    {path: 'login', component : LoginComponent},
+    {path: 'register', component : RegisterComponent},
     { path: '**', redirectTo: '' }
 ];

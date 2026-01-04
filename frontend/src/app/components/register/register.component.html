@@ -1,0 +1,23 @@
+<p style="color:red;font-weight:bold">REGISTER VIEW OK</p>
+
+
+<div class="register-container">
+  <h1>Inscription</h1>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <div class="form-register">
+
+      <label for="email">Email</label>
+      <input id="email" type="text" formControlName="mail" placeholder="Entrez votre email" />
+
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" formControlName="password" placeholder="Entrez votre mot-de-passe" />
+
+      <button type="submit">M'inscrire</button>
+
+      <p *ngIf="successMessage">{{ successMessage }}</p>
+      <p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    </div>
+  </form>
+</div>
