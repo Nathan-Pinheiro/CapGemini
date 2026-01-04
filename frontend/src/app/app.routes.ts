@@ -9,17 +9,21 @@ import { AboutComponent } from './components/about/about.component';
 import { ReservationComponent } from './components/reservation/all/reservation.component';
 import { AddReservationComponent } from './components/reservation/add/add-reservation.component';
 import { EditReservationComponent } from './components/reservation/edit/edit-reservation.component';
+import { LoginComponent } from './components/login/login.component';
+import { RegisterComponent } from './components/register/register.component';
+import { AuthGuard } from './guard/auth.guard';
 
 export const routes: Routes = [
     {path: '', component : HomeComponent},
-    {path: 'box/all', component : BoxesComponent},
-    {path: 'box/add', component : AddBoxComponent},
-    {path: 'map', component : MapComponent},
+    {path: 'about', component : AboutComponent},
+    {path: 'box/all', component : BoxesComponent, canActivate: [AuthGuard]},
+    {path: 'box/add', component : AddBoxComponent, canActivate: [AuthGuard]},
+    {path: 'box/:id', component : BoxDetailComponent, canActivate: [AuthGuard]},
+    {path: 'map', component : MapComponent, canActivate: [AuthGuard]},
     {path: 'reservation', component : ReservationComponent},
     {path: 'reservation/add', component : AddReservationComponent},
     {path: 'reservation/edit/:userId/:boxId', component : EditReservationComponent},
-    {path: 'users', component : UsersComponent},
-    {path: 'about', component : AboutComponent},
-    {path: 'box/:id', component : BoxDetailComponent},
+    {path: 'register', component : RegisterComponent, canActivate: [AuthGuard]},
+    {path: 'login', component : LoginComponent},
     { path: '**', redirectTo: '' }
 ];

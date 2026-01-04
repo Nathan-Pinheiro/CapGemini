@@ -65,11 +65,11 @@ public class ReservationService
     public void deleteReservation(Integer userId, Integer boxId) throws UnexistingObjectException
     {
         ReservationId id = new ReservationId(userId, boxId);
-        Reservation reservation = reservationRepository
-                .findById(id)
-                .orElseThrow(
-                        () -> new UnexistingObjectException("No reservation with id: '" + id + "' was found")
-                );
+        reservationRepository
+            .findById(id)
+            .orElseThrow(
+                    () -> new UnexistingObjectException("No reservation with id: '" + id + "' was found")
+            );
 
         reservationRepository.deleteById(id);
         log.info("Reservation (id: {}) was deleted successfully", id);

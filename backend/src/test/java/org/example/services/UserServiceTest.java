@@ -2,7 +2,6 @@ package org.example.services;
 
 
 import org.example.entities.User;
-import org.example.exceptions.UnexistingObjectException;
 import org.example.repositories.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,8 +9,8 @@ import org.mockito.*;
 
 import java.util.List;
 import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
 class UserServiceTest
@@ -25,79 +24,86 @@ class UserServiceTest
     private User user;
 
     @BeforeEach
-    void setUp()
-    {
+    void setUp(){
         MockitoAnnotations.openMocks(this);
-        user = new User(1, "Sarra", "Boukraa", "sarra.boukraa@gmail.com", "yeehaw", "chikakoule");
+        user = new User(1, "Sarra", "Boukraa", "sarra.boukraa@gmail.com", "capgemini", "namasta");
     }
 
     @Test
-    void testAddStudent_ShouldSaveUser()
-    {
+    void testAddUser_ShouldSaveUser(){
         when(userRepository.save(any(User.class))).thenReturn(user);
 
-          userRepository.save(user);
+        userService.addUser(user);
 
         verify(userRepository, times(1)).save(user);
     }
 
     @Test
-    void testDeleteStudent_ShouldDelete() throws UnexistingObjectException
-    {
-        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+    void testDeleteUserById_ShouldDeleteExistingUser() {
+        when(userRepository.findById(1)).thenReturn(Optional.of(user));
 
-        userService.deleteUser(1L);
+        userService.deleteUserById(1);
 
-        verify(userRepository, times(1)).findById(1L);
-        verify(userRepository, times(1)).deleteById(1L);
+        verify(userRepository, times(1)).findById(1);
+        verify(userRepository, times(1)).deleteById(1);
     }
 
     @Test
-    void testModifyMail_ShouldThrowIfBoxNotFound()
-    {
-        when(userRepository.findById(1L)).thenReturn(Optional.empty());
+    void testDeleteUserById_ShouldDoNothingIfNotFound() {
+        when(userRepository.findById(99)).thenReturn(Optional.empty());
 
-        assertThrows(UnexistingObjectException.class, () ->
-                userService.modifyUserMail(1L, user, "nathan.pinhiero@gmail.com")
-        );
+        userService.deleteUserById(99);
 
+        verify(userRepository, times(1)).findById(99);
+        verify(userRepository, never()).deleteById(anyInt());
+    }
+
+    @Test
+    void testDeleteUserByUsername_ShouldDeleteExistingUser() {
+        when(userRepository.findByUsername("namasta")).thenReturn(Optional.of(user));
+
+        userService.deleteUserByUsername("namasta");
+
+        verify(userRepository, times(1)).findByUsername("namasta");
+        verify(userRepository, times(1)).delete(user);
+    }
+
+    @Test
+    void testDeleteUserByUsername_ShouldDoNothingIfNotFound() {
+        when(userRepository.findByUsername("lalaland")).thenReturn(Optional.empty());
+
+        userService.deleteUserByUsername("lalaland");
+
+        verify(userRepository, times(1)).findByUsername("lalaland");
+        verify(userRepository, never()).delete(any());
+    }
+
+    @Test
+    void testUpdateUser_ShouldUpdateExistingUser() {
+        when(userRepository.findById(1)).thenReturn(Optional.of(user));
+
+        userService.updateUser(1, "projet", "namasta.capgemini@gmail.com", "capgemini");
+
+        verify(userRepository, times(1)).findById(1);
+        verify(userRepository, times(1)).save(user);
+    }
+
+    @Test
+    void testUpdateUser_ShouldDoNothingIfNotFound() {
+        when(userRepository.findById(99)).thenReturn(Optional.empty());
+
+        userService.updateUser(99, "notfound", "notfound@gmail.com", "no");
+
+        verify(userRepository, times(1)).findById(99);
         verify(userRepository, never()).save(any());
     }
 
     @Test
-    void testModifyPassword_ShouldThrowIfBoxNotFound()
-    {
-        when(userRepository.findById(1L)).thenReturn(Optional.empty());
-
-        assertThrows(UnexistingObjectException.class, () ->
-                userService.modifyUserPassword(1L, user, "lalala")
-        );
-
-        verify(userRepository, never()).save(any());
-    }
-
-    @Test
-    void testModifyUserName_ShouldThrowIfBoxNotFound()
-    {
-        when(userRepository.findById(1L)).thenReturn(Optional.empty());
-
-        assertThrows(UnexistingObjectException.class, () ->
-                userService.modifyUserPassword(1L, user, "chikaMarrante")
-        );
-
-        verify(userRepository, never()).save(any());
-    }
-
-
-    @Test
-    void testListAll_ShouldReturnAllUsers()
-    {
+    void testListAll_ShouldCallFindAll() {
         when(userRepository.findAll()).thenReturn(List.of(user));
 
-        List<User> result = userService.listAll();
+        userService.listAll();
 
-        assertEquals(1, result.size());
-        assertEquals("Test Box", result.get(0).getUsername());
         verify(userRepository, times(1)).findAll();
     }
 }

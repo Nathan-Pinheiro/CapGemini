@@ -38,3 +38,6 @@ build/
 .DS_Store
 
 /data
+
+### Environment Variables ###
+.env
