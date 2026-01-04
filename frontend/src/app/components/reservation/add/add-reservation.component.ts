@@ -54,7 +54,7 @@ export class AddReservationComponent implements OnInit {
 
   loadUsers(): void {
     // Load users from the backend API
-    this.http.get<User[]>('http://localhost:8081/api/users/list').subscribe({
+    this.http.get<User[]>('http://localhost:8081/api/users').subscribe({
       next: (data) => (this.users = data),
       error: (err) => {
         console.error('Failed to load users', err);
