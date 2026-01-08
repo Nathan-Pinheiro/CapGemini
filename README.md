@@ -1,5 +1,30 @@
 # Project
 
+# Comment lancer :
+
+## backend 
+
+avec maven (mvn)
+
+```
+cd backend
+mvn spring-boot:run
+```
+
+ou avec maven daemon (mvnd)
+
+```
+cd backend
+mvnd spring-boot:run
+```
+
+
+## frontend 
+
+```
+cd frontend
+ng serve
+```
 
 # Initialisation de la base de données
 
