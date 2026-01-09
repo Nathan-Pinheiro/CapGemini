@@ -1,0 +1,31 @@
+<div class="container">
+  <h1>Mon Profil</h1>
+
+  <div class="field">
+    <label>Prénom:</label>
+    <span>{{ user.firstName }}</span>
+  </div>
+
+  <div class="field">
+    <label>Nom:</label>
+    <span>{{ user.surname }}</span>
+  </div>
+
+  <div class="field">
+    <label>Username:</label>
+    <input *ngIf="editMode" [(ngModel)]="user.username" />
+    <span *ngIf="!editMode">{{ user.username }}</span>
+    <button *ngIf="!editMode" (click)="editMode = true">Modifier</button>
+  </div>
+
+  <div class="field">
+    <label>Email:</label>
+    <input *ngIf="editMode" [(ngModel)]="user.mail" />
+    <span *ngIf="!editMode">{{ user.mail }}</span>
+  </div>
+
+  <div class="buttons" *ngIf="editMode">
+    <button (click)="save()">Enregistrer</button>
+    <button (click)="editMode = false">Annuler</button>
+  </div>
+</div>

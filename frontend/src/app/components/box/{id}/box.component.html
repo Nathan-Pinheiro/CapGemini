@@ -1,0 +1,41 @@
+<div class="box-detail-container">
+  <div *ngIf="loading" class="loading">
+    <p>Loading...</p>
+  </div>
+
+  <div *ngIf="error && !loading" class="error">
+    <p>{{ error }}</p>
+    <button (click)="loadBoxDetails()" class="retry-btn">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error && box" class="box-details">
+    <div class="box-card">
+      <h1>{{ box.name }}</h1>
+      <div class="box-info">
+        <div class="info-item">
+          <span class="label">ID:</span>
+          <span class="value">{{ box.id }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Quantity:</span>
+          <span class="value">{{ box.quantity }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Description:</span>
+          <span class="value">{{ box.description }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Longitude:</span>
+          <span class="value">{{ box.coordinate.longitude }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Latitude:</span>
+          <span class="value">{{ box.coordinate.latitude }}</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button (click)="deleteBox()" class="delete-btn">Delete Box</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<body>
+  <div class="boxes-container">
+    <h2>Boxes Reservation Management</h2>
+    
+    <div *ngIf="loading" class="loading">
+      <p>Loading reservations...</p>
+    </div>
+
+    <div *ngIf="error && !loading" class="error">
+      <p>{{ error }}</p>
+      <button (click)="loadReservations()" class="retry-btn">Retry</button>
+    </div>
+
+    <div *ngIf="!loading && !error" class="table-container">
+      <div class="table-header">
+        <p>Total reservations: {{ reservations.length }}</p>
+        <button (click)="addNewBox()" class="add-btn">Add New Reservation</button>
+      </div>
+
+      <table *ngIf="reservations.length > 0" class="boxes-table">
+        <thead>
+          <tr>
+            <th>Box Name</th>
+            <th>User</th>
+            <th>Quantity Reserved</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let reservation of reservations" class="clickable-row">
+            <td>{{ reservation.box?.name || 'N/A' }}</td>
+            <td>{{ reservation.user?.firstName || '' }} {{ reservation.user?.surName || '' }}</td>
+            <td>{{ reservation.quantityReserved }}</td>
+            <td>
+              <button (click)="editReservation(reservation.id?.userId!, reservation.id?.boxId!)" class="edit-btn">Modify</button>
+              <button (click)="deleteReservation(reservation.id?.userId!, reservation.id?.boxId!)" class="delete-btn">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="reservations.length === 0" class="empty-state">
+        <p>No reservations found.</p>
+        <button (click)="addNewBox()" class="add-btn">Add First Reservation</button>
+      </div>
+    </div>
+  </div>
+</body>

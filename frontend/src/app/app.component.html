@@ -1,0 +1,18 @@
+<nav class="main-nav">
+  <a routerLink="/about" draggable="false">
+    <img src="/namasta-logo.png" alt="Namasta Logo" class="nav-logo" draggable="false">
+  </a>
+  <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+  <a *ngIf="authService.isAuthenticated()" routerLink="/box/all" class="nav-link" routerLinkActive="active">Boxes</a>
+  <a *ngIf="authService.isAuthenticated()" routerLink="/map" class="nav-link" routerLinkActive="active">Map</a>
+  <a *ngIf="authService.isAuthenticated()" routerLink="/reservation" class="nav-link" routerLinkActive="active">Reservations</a>
+  <div class="nav-spacer"></div>
+  <div class="auth-section">
+    <span *ngIf="authService.isAuthenticated() && currentUser" class="user-name clickable" routerLink="/profile">{{ currentUser }}</span>
+    <a *ngIf="!authService.isAuthenticated()" routerLink="/login" class="auth-btn login-btn">Se connecter</a>
+    <a *ngIf="!authService.isAuthenticated()" routerLink="/register" class="auth-btn register-btn">M'inscrire</a>
+    <button *ngIf="authService.isAuthenticated()" (click)="logout()" class="auth-btn logout-btn">Se déconnecter</button>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>

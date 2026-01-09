@@ -1,0 +1,29 @@
+<div class="login-container">
+  <h1>Connexion</h1>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label>Email</label>
+      <input
+        type="email"
+        formControlName="mail"
+        placeholder="test1g@gmail.com"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="password"
+      />
+    </div>
+
+    <button type="submit">
+      Se connecter
+    </button>
+
+  </form>
+</div>

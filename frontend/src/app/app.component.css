@@ -1,0 +1,133 @@
+.main-nav {
+  padding: 1rem;
+  background: #384454;
+  color: #D4D3DC;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  display: flex;
+  align-items: center;
+}
+
+.main-nav a {
+  font-weight: 800;
+  font-size: large;
+  text-decoration: none;
+}
+
+.nav-logo {
+    height: 55px;
+    width: 55px;
+    border-radius: 50%;
+    margin-right: 1.5rem;
+    object-fit: cover;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    transform-origin: center;
+    will-change: transform;
+    cursor: pointer;
+}
+
+.nav-logo:hover,
+.nav-logo:focus,
+.nav-logo:focus-visible {
+    transform: scale(1.15);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.nav-link {
+  margin-right: 2rem;
+  text-decoration: none;
+  color: #D4D3DC;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  background-color: rgba(212, 211, 220, 0.1);
+  color: #E1A624;
+}
+
+.nav-link:last-child {
+  margin-right: 0;
+}
+
+.nav-link.active {
+  color: #E1A624;
+  font-weight: 700;
+}
+
+/* Spacer to push auth elements to the right */
+.nav-spacer {
+  flex: 1;
+}
+
+/* Auth section container */
+.auth-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* User name styling */
+.user-name {
+  color: #E1A624;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  background-color: rgba(225, 166, 36, 0.1);
+}
+
+/* Auth buttons styling */
+.auth-btn {
+  padding: 0.5rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.login-btn {
+  background-color: transparent;
+  color: #D4D3DC;
+  border: 2px solid #D4D3DC;
+}
+
+.login-btn:hover {
+  background-color: #D4D3DC;
+  color: #384454;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.register-btn {
+  background-color: #E1A624;
+  color: #384454;
+  border: 2px solid #E1A624;
+}
+
+.register-btn:hover {
+  background-color: #c99420;
+  border-color: #c99420;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(225, 166, 36, 0.4);
+}
+
+.logout-btn {
+  background-color: #dc3545;
+  color: white;
+  border: 2px solid #dc3545;
+}
+
+.logout-btn:hover {
+  background-color: #c82333;
+  border-color: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.4);
+}
