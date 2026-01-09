@@ -75,24 +75,4 @@ export class BoxDetailComponent implements OnInit {
       });
     }
   }
-  reserveBox(): void {
-    if (this.box?.id && confirm('Are you sure you want to reserve this box?')) {
-      this.reservationService.reserveBox(this.box).subscribe({
-        next: (response) => {
-          console.log('Box reserved successfully:', response);
-          this.router.navigate(['/box/all']);
-        },
-        error: (err: any) => {
-          console.error('Error reserving box:', err);
-          
-          // Check if it's actually a success but with different response format
-          if (err.status === 200 || err.status === 204) {
-            this.router.navigate(['/box/all']);
-          } else {
-            this.error = 'Failed to reserve box: ' + (err.error?.message || err.message || 'Unknown error');
-          }
-        }
-      });
-    }
-  }
 }
