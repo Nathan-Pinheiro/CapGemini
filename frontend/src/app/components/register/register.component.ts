@@ -60,7 +60,11 @@ export class RegisterComponent {
         }, 2000);
       },
       error: (err) => {
-        this.errorMessage = err.error || "Erreur lors de l'inscription. Vérifiez vos informations.";
+        console.error('Erreur inscription:', err);
+        if (err.status === 0) this.errorMessage = "Impossible de contacter le serveur. Vérifiez qu'il est bien démarré.";
+        else if (typeof err.error === 'string') this.errorMessage = err.error;
+        else if (err.error && err.error.message) this.errorMessage = err.error.message;
+        else this.errorMessage = "Erreur lors de l'inscription. Vérifiez vos informations.";
       },
     });
   }

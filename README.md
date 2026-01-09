@@ -4,14 +4,18 @@
 
 ## backend 
 
-avec maven (mvn)
+First, copy the .env.exemple, rename the copied file to .env and change values as desired.
+
+Then,
+
+with maven (mvn)
 
 ```
 cd backend
 mvn spring-boot:run
 ```
 
-ou avec maven daemon (mvnd)
+or with maven daemon (mvnd)
 
 ```
 cd backend
