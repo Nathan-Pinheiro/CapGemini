@@ -23,7 +23,7 @@ export const routes: Routes = [
     {path: 'reservation', component : ReservationComponent},
     {path: 'reservation/add', component : AddReservationComponent},
     {path: 'reservation/edit/:userId/:boxId', component : EditReservationComponent},
-    {path: 'register', component : RegisterComponent, canActivate: [AuthGuard]},
     {path: 'login', component : LoginComponent},
+    {path: 'register', component : RegisterComponent},
     { path: '**', redirectTo: '' }
 ];
