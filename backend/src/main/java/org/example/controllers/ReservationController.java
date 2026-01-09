@@ -123,8 +123,14 @@ public class ReservationController
         }
         catch (Exception e)
         {
+            // For debugging: include stack trace in response body
+            StringBuilder sb = new StringBuilder();
+            sb.append("Error while updating reservation: ").append(e.toString()).append("\n");
+            for (StackTraceElement el : e.getStackTrace()) {
+                sb.append(el.toString()).append("\n");
+            }
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error while updating reservation: " + e.getMessage());
+                    .body(sb.toString());
         }
     }
 }

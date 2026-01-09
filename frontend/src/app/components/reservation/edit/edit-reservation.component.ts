@@ -105,7 +105,10 @@ export class EditReservationComponent implements OnInit {
         userId: this.reservation.idUser,
         boxId: this.reservation.idBox
       },
-      quantityReserved: this.reservation.quantity
+      quantityReserved: this.reservation.quantity,
+      // include nested objects so backend can set relations correctly
+      user: { id: this.reservation.idUser },
+      box: { id: this.reservation.idBox }
     };
 
     console.log(`Updating reservation ${this.userId}/${this.boxId} with payload:`, payload);
