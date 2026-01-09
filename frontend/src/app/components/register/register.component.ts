@@ -31,8 +31,21 @@ export class RegisterComponent {
   }
 
   onSubmit(): void {
-    if (this.registerForm.invalid) {
-      this.errorMessage = 'Veuillez remplir correctement tous les champs.';
+    if (this.registerForm.invalid) 
+    {
+      const fieldLabels: { [key: string]: string } = {
+        firstName: 'Prénom',
+        surName: 'Nom',
+        username: "Nom d'utilisateur",
+        mail: 'Email',
+        password: 'Mot de passe'
+      };
+
+      const invalidFields = Object.keys(this.registerForm.controls)
+        .filter(key => this.registerForm.controls[key].invalid)
+        .map(key => fieldLabels[key] || key);
+
+      this.errorMessage = `Veuillez corriger les champs suivants : ${invalidFields.join(', ')}`;
       return;
     }
 
@@ -47,8 +60,7 @@ export class RegisterComponent {
         }, 2000);
       },
       error: (err) => {
-        console.error('REGISTER ERROR ❌', err);
-        this.errorMessage = "Erreur lors de l'inscription. Vérifiez vos informations.";
+        this.errorMessage = err.error || "Erreur lors de l'inscription. Vérifiez vos informations.";
       },
     });
   }
