@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../../services/user.service';
 import { AuthService } from '../../services/auth.service';
+import { User } from '../../models/user.model';
 
 @Component({
   selector: 'app-profile',
@@ -12,7 +13,12 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./profile.component.css']  
 })
 export class ProfileComponent implements OnInit {
-  user: any = {};
+  user: User = {
+    username: '',
+    firstName: '',
+    surName: '',
+    mail: ''
+  };
   editMode = false;
 
   constructor(
@@ -20,22 +26,28 @@ export class ProfileComponent implements OnInit {
     private authService: AuthService
   ) {}
   
-ngOnInit() {
-  this.authService.getCurrentUser().subscribe({
-    next: (userData) => {
-      console.log('Données reçues:', userData);
-      this.user = userData;
-    },
-    error: (err) => {
-      console.error('Erreur:', err);
-    }
-  });
-}
+  ngOnInit() {
+    this.authService.getCurrentUser().subscribe({
+      next: (userData) => {
+        console.log('Données reçues:', userData);
+        if (userData) {
+            this.user = { ...userData };
+        }
+      },
+      error: (err) => {
+        console.error('Erreur:', err);
+      }
+    });
+  }
 
   save() {
+    if (!this.user.id) return;
+    
     this.userService.updateUser(this.user.id, {
       username: this.user.username,
-      mail: this.user.mail
+      mail: this.user.mail,
+      firstName: this.user.firstName,
+      surName: this.user.surName
     }).subscribe(() => {
       this.editMode = false;
       alert('Profil mis à jour');

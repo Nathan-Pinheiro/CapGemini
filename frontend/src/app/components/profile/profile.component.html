@@ -3,19 +3,21 @@
 
   <div class="field">
     <label>Prénom:</label>
-    <span>{{ user.firstName }}</span>
+    <input *ngIf="editMode" [(ngModel)]="user.firstName" />
+    <span *ngIf="!editMode">{{ user.firstName }}</span>
+    <button *ngIf="!editMode" (click)="editMode = true">Modifier</button>
   </div>
 
   <div class="field">
     <label>Nom:</label>
-    <span>{{ user.surname }}</span>
+    <input *ngIf="editMode" [(ngModel)]="user.surName" />
+    <span *ngIf="!editMode">{{ user.surName }}</span>
   </div>
 
   <div class="field">
     <label>Username:</label>
     <input *ngIf="editMode" [(ngModel)]="user.username" />
     <span *ngIf="!editMode">{{ user.username }}</span>
-    <button *ngIf="!editMode" (click)="editMode = true">Modifier</button>
   </div>
 
   <div class="field">

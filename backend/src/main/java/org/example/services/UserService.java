@@ -42,6 +42,10 @@ public class UserService implements UserDetailsService
         );
     }
 
+    public Optional<User> getUserByMail(String mail) {
+        return userRepository.findByMail(mail);
+    }
+
     public void addUser(@Nonnull User user)
     {
         userRepository.save(user);
@@ -160,7 +164,7 @@ public class UserService implements UserDetailsService
         }
     }
 
-    public boolean updateUser(Integer id, String newUsername, String newMail, String newPassword) {
+    public boolean updateUser(Integer id, String newUsername, String newMail, String newPassword, String newFirstName, String newSurName) {
 
         Optional<User> result = userRepository.findById(id);
 
@@ -170,17 +174,25 @@ public class UserService implements UserDetailsService
         } else {
             User user = result.get();
 
-            if (newUsername != null) {
+            if (newUsername != null && !newUsername.isEmpty()) {
                 user.setUsername(newUsername);
                 log.info("Username modifié pour '{}'", user.getSurName());
             }
-            if (newMail != null) {
+            if (newMail != null && !newMail.isEmpty()) {
                 user.setMail(newMail);
                 log.info("Email modifié pour '{}'", user.getSurName());
             }
-            if (newPassword != null) {
-                user.setPassword(newPassword);
+            if (newPassword != null && !newPassword.isEmpty()) {
+                user.setPassword(passwordEncoder.encode(newPassword));
                 log.info("Mot de passe modifié pour '{}'", user.getSurName());
+            }
+            if (newFirstName != null && !newFirstName.isEmpty()) {
+                user.setFirstName(newFirstName);
+                log.info("Prénom modifié pour '{}'", user.getSurName());
+            }
+            if (newSurName != null && !newSurName.isEmpty()) {
+                user.setSurName(newSurName);
+                log.info("Nom modifié pour '{}'", user.getSurName());
             }
 
             userRepository.save(user);

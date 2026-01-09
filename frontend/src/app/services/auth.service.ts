@@ -23,6 +23,8 @@ export interface LoginResponse {
   email: string | null;
 }
 
+import { User } from '../models/user.model';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -35,11 +37,20 @@ export class AuthService {
   constructor(private http: HttpClient) {
     if (this.isAuthenticated()) {
       this.getCurrentUser().subscribe({
-        next: (user) => this.currentUserSubject.next(user),
+        next: (user: any) => {
+          // If the API returns a User object, we might want to store username or just keep it as is.
+          // The previous code expected string or object? 
+          // Previous code: this.currentUserSubject.next(user)
+          // ProfileComponent expects full user object.
+          if (user && user.username) {
+             this.currentUserSubject.next(user.username);
+          }
+        },
         error: () => this.logout()
       });
     }
   }
+
 
   login(credentials: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`, credentials).pipe(
@@ -58,8 +69,8 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/register`, data, { responseType: 'text' });
   }
 
-  getCurrentUser(): Observable<string> {
-    return this.http.get<string>(`${this.apiUrl}/me`, { responseType: 'text' as 'json' });
+  getCurrentUser(): Observable<User> {
+    return this.http.get<User>(`${this.apiUrl}/me`);
   }
 
   logout(): void {

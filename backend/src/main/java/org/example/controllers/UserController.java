@@ -53,8 +53,10 @@ public class UserController {
         String username = (String) body.get("username");
         String mail = (String) body.get("mail");
         String password = (String) body.get("password");
+        String firstName = (String) body.get("firstName");
+        String surName = (String) body.get("surName");
 
-        boolean updated = userService.updateUser(id, username, mail, password);
+        boolean updated = userService.updateUser(id, username, mail, password, firstName, surName);
 
         if (updated) {
             return "Utilisateur mis à jour avec succès";

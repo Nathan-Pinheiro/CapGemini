@@ -33,8 +33,12 @@ public class AuthController
     {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        if (authentication != null && authentication.isAuthenticated() && !(authentication instanceof org.springframework.security.authentication.AnonymousAuthenticationToken))
-            return ResponseEntity.ok(authentication.getName());
+        if (authentication != null && authentication.isAuthenticated() && !(authentication instanceof org.springframework.security.authentication.AnonymousAuthenticationToken)) {
+            String mail = authentication.getName();
+            return userService.getUserByMail(mail)
+                    .map(ResponseEntity::ok)
+                    .orElse(ResponseEntity.notFound().build());
+        }
 
         return ResponseEntity.ok("No user currently logged in.");
     }

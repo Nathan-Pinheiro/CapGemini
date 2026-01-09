@@ -1,6 +1,8 @@
 export interface User {
   id?: number;
-  name: string;
-  quantity: number;
-  description: string;
+  username: string;
+  firstName: string;
+  surName: string;
+  mail: string;
+  password?: string;
 }
