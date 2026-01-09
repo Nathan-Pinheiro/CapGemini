@@ -68,7 +68,7 @@ class ReservationControllerTest
     @Test
     void testAddStudentSuccess() throws Exception
     {
-        Mockito.doNothing().when(reservationService).addStudent(any(Reservation.class));
+        Mockito.doNothing().when(reservationService).addReservation(any(Reservation.class));
 
         mockMvc.perform(
                         post("/reservation/add")
@@ -82,7 +82,7 @@ class ReservationControllerTest
     @Test
     void testAddStudentFailure() throws Exception
     {
-        Mockito.doThrow(new RuntimeException("DB error")).when(reservationService).addStudent(any(Reservation.class));
+        Mockito.doThrow(new RuntimeException("DB error")).when(reservationService).addReservation(any(Reservation.class));
 
         mockMvc.perform(
                         post("/reservation/add")
@@ -96,7 +96,7 @@ class ReservationControllerTest
     @Test
     void testDeleteStudentSuccess() throws Exception
     {
-        Mockito.doNothing().when(reservationService).deleteStudent( 1, 1);
+        Mockito.doNothing().when(reservationService).deleteReservation( 1, 1);
 
         mockMvc.perform(
                         delete("/reservation/delete/1")
@@ -108,7 +108,7 @@ class ReservationControllerTest
     @Test
     void testDeleteStudentNotFound() throws Exception
     {
-        Mockito.doThrow(new UnexistingObjectException("Student not found")).when(reservationService).deleteStudent(anyInt(), anyInt());
+        Mockito.doThrow(new UnexistingObjectException("Student not found")).when(reservationService).deleteReservation(anyInt(), anyInt());
 
         mockMvc.perform(
                         delete("/reservation/delete/99")
